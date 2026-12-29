@@ -1,947 +1,142 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>정재훈 포트폴리오 | Product Builder</title>
-  
-  <meta property="og:title" content="Jung Jaehun | Product Builder" />
-  <meta property="og:description" content="문제에서 출발해 프로덕트를 만드는 Builder 정재훈입니다." />
-  <meta property="og:type" content="website" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #FFFFFF;
-      --surface: #F9FAFB;
-      --text: #111111;
-      --ink-soft: #404655;   /* darker tone for long-form body copy (better contrast/legibility) */
-      --text-muted: #6B7280;
-      --text-faint: #9CA3AF;
-      --line: #E5E7EB;
-      
-      --accent: #2952FF;
-      --accent-soft: rgba(41, 82, 255, 0.08);
-
-      --font-display: 'Outfit', 'SUIT Variable', sans-serif;
-      --font-body: 'SUIT Variable', 'Outfit', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-      --font-script: 'Caveat', cursive;
-
-      --max-w: 1200px;
-      --pad-x: max(24px, 4vw);
-      --ease: cubic-bezier(0.25, 1, 0.5, 1);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      line-height: 1.7;
-      letter-spacing: -0.003em;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      word-break: keep-all;
-      overflow-wrap: break-word;
-      overflow-x: hidden;
-    }
-
-    a { color: inherit; text-decoration: none; transition: color 0.3s; }
-    button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; }
-    ul { list-style: none; }
-    img { max-width: 100%; display: block; object-fit: cover; }
-
-    .inner { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-x); }
-    .sec { padding: clamp(72px, 12vw, 160px) 0; }
-    .sec-border { border-bottom: 1px solid var(--line); }
-
-    .script-accent {
-      font-family: var(--font-script);
-      color: var(--accent);
-      font-size: clamp(60px, 10vw, 140px);
-      position: absolute;
-      line-height: 0.8;
-      z-index: 10;
-      pointer-events: none;
-      transform: rotate(-5deg);
-    }
-
-    header {
-      padding: 32px var(--pad-x);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: relative;
-      z-index: 100;
-    }
-    .brand { font-family: var(--font-display); font-weight: 900; font-size: 20px; letter-spacing: 0.05em; text-transform: uppercase; }
-    nav ul { display: flex; gap: 40px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-faint); }
-    nav a:hover { color: var(--accent); }
-
-    .hero { text-align: center; padding: clamp(32px, 8vw, 80px) 0 clamp(64px, 12vw, 120px); position: relative; }
-    .hero-profile-wrap { position: relative; width: clamp(200px, 60vw, 320px); height: clamp(200px, 60vw, 320px); margin: 0 auto clamp(36px, 7vw, 60px); }
-    .hero-profile { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; filter: grayscale(100%); transition: filter 0.5s; }
-    .hero-profile:hover { filter: grayscale(0%); }
-    .hero-script { top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-8deg); white-space: nowrap; }
-    .hero-title { font-family: var(--font-display); font-size: clamp(28px, 6.5vw, 72px); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 24px; overflow-wrap: break-word; }
-    .hero-sub { font-size: clamp(16px, 2vw, 20px); color: var(--ink-soft); line-height: 1.75; letter-spacing: -0.003em; max-width: 640px; margin: 0 auto 40px; word-break: keep-all; }
-    .hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 24px; font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--accent); }
-
-    .section-title { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); font-weight: 800; text-align: center; margin-bottom: clamp(40px, 7vw, 80px); text-transform: uppercase; letter-spacing: 0.05em; }
-
-    /* Project Grid */
-    .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-bottom: 80px; }
-    
-    .proj-card { 
-      position: relative; 
-      display: flex; 
-      flex-direction: column;
-      background: var(--surface); 
-      border: 1px solid var(--line); 
-      border-radius: 16px; 
-      overflow: hidden; 
-      transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
-      text-decoration: none;
-      color: inherit;
-    }
-    
-    .proj-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
-      border-color: rgba(41, 82, 255, 0.3);
-    }
-    
-    .proj-img-wrap { 
-      position: relative; 
-      aspect-ratio: 16/10; 
-      background: var(--line); 
-      overflow: hidden; 
-    }
-    
-    .proj-img { 
-      width: 100%; 
-      height: 100%; 
-      object-fit: cover; 
-      filter: grayscale(60%); 
-      transition: filter 0.4s var(--ease), transform 0.6s var(--ease); 
-    }
-    
-    .proj-img-wrap::after { 
-      content: ''; 
-      position: absolute; 
-      inset: 0; 
-      background: var(--accent); 
-      opacity: 0; 
-      transition: opacity 0.4s var(--ease); 
-      mix-blend-mode: color; 
-    }
-    
-    .proj-card:hover .proj-img { 
-      transform: scale(1.04); 
-      filter: grayscale(0%); 
-    }
-    
-    .proj-card:hover .proj-img-wrap::after { 
-      opacity: 0.1; 
-    }
-    
-    .proj-body {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-    
-    .proj-meta { 
-      display: flex; 
-      justify-content: space-between; 
-      align-items: baseline; 
-      margin-bottom: 12px; 
-    }
-    
-    .proj-num { 
-      font-family: var(--font-mono); 
-      font-size: 13px; 
-      color: var(--accent); 
-      font-weight: 700; 
-    }
-    
-    .proj-title { 
-      font-family: var(--font-display); 
-      font-size: 20px; 
-      font-weight: 800; 
-      color: var(--text);
-    }
-    
-    .proj-tags {
-      margin-top: auto;
-    }
-    
-    .tag { 
-      font-family: var(--font-mono); 
-      font-size: 10px; 
-      background: var(--bg); 
-      color: var(--text-muted); 
-      border: 1px solid var(--line);
-      padding: 4px 10px; 
-      border-radius: 6px;
-      text-transform: uppercase; 
-      letter-spacing: 0.05em; 
-      margin-right: 6px; 
-      display: inline-block; 
-      margin-bottom: 6px;
-    }
-
-    /* Detail Item Grid Structure */
-    .details-list { max-width: 1100px; margin: 0 auto; }
-    .detail-item { border-top: 1px solid var(--line); padding: clamp(48px, 9vw, 80px) 0; }
-    .detail-item:last-child { border-bottom: 1px solid var(--line); }
-    .d-head { display: grid; grid-template-columns: 240px 1fr; gap: 24px; margin-bottom: 40px; align-items: baseline; }
-    .d-name { font-family: var(--font-display); font-size: clamp(24px, 5vw, 32px); font-weight: 800; }
-    .d-role { font-family: var(--font-mono); font-size: 12px; color: var(--accent); font-weight: 600; text-transform: uppercase; line-height: 1.7; letter-spacing: 0.02em; }
-    
-    /* 2 Column Layout inside detail item */
-    .d-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 48px;
-      align-items: start;
-    }
-    .d-content { display: grid; grid-template-columns: 140px 1fr; gap: 20px 28px; row-gap: 30px; }
-    .d-lbl { font-size: 12.5px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.5; padding-top: 3px; }
-    .d-val { font-size: 15px; color: var(--ink-soft); line-height: 1.72; letter-spacing: -0.006em; word-break: keep-all; overflow-wrap: break-word; }
-    .d-val p { margin: 0; }
-    .d-val p + p { margin-top: 11px; }
-    .d-val strong { color: var(--text); font-weight: 700; }
-    .d-val code { font-family: var(--font-mono); font-size: 13px; color: var(--accent); background: var(--accent-soft); padding: 1px 6px; border-radius: 5px; word-break: keep-all; }
-    
-    .d-media {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      position: relative;
-    }
-    .d-gallery {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4/3;
-      margin-bottom: 12px;
-    }
-    .d-img-main, .d-img-sub {
-      position: absolute;
-      border-radius: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-      border: 1px solid var(--line);
-      object-fit: cover;
-      transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease), z-index 0s, filter 0.6s var(--ease);
-      background: var(--surface);
-    }
-    .d-img-main {
-      width: 80%;
-      height: 75%;
-      top: 0;
-      left: 0;
-      z-index: 2;
-    }
-    .d-img-sub {
-      width: 65%;
-      height: 60%;
-      bottom: 0;
-      right: 0;
-      z-index: 1;
-      filter: brightness(0.9);
-    }
-    .d-gallery:hover .d-img-main {
-      transform: translateY(-10px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
-    }
-    .d-gallery:hover .d-img-sub {
-      transform: translate(15px, -15px);
-      filter: brightness(1.0);
-      z-index: 3;
-    }
-    .d-media-caption {
-      font-size: 12.5px;
-      color: var(--text-faint);
-      text-align: right;
-      line-height: 1.6;
-      letter-spacing: -0.01em;
-      word-break: keep-all;
-    }
-
-    /* Capabilities */
-    .caps-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-    .cap-box { background: var(--bg); padding: clamp(28px, 5vw, 40px); text-align: center; transition: background 0.3s; }
-    .cap-box:hover { background: var(--surface); }
-    .cap-icon { font-family: var(--font-mono); font-size: 32px; color: var(--accent); margin-bottom: 24px; font-weight: 300; }
-    .cap-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin-bottom: 14px; }
-    .cap-desc { font-size: 14.5px; color: var(--ink-soft); line-height: 1.8; letter-spacing: -0.003em; word-break: keep-all; }
-
-    /* Awards */
-    .awards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
-    .aw-table { width: 100%; border-collapse: collapse; }
-    .aw-table td { padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
-    .aw-table td:first-child { font-family: var(--font-mono); color: var(--text-faint); width: 80px; }
-    .aw-table strong { color: var(--accent); font-weight: 600; }
-
-    /* Footer */
-    footer { background: #111111; color: #FFFFFF; padding: clamp(72px, 12vw, 120px) 0 clamp(48px, 8vw, 80px); position: relative; overflow: hidden; text-align: center; }
-    .footer-script { top: clamp(28px, 5vw, 40px); left: 50%; transform: translateX(-50%) rotate(-5deg); color: var(--accent); font-size: clamp(64px, 12vw, 200px); opacity: 0.9; }
-    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 40px; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; margin-top: clamp(90px, 18vw, 140px); position: relative; z-index: 20; }
-    .footer-links a:hover { color: var(--accent); }
-    .copyright { margin-top: 40px; font-size: 12px; color: #666; font-family: var(--font-mono); }
-
-    /* Reveal Animations */
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
-    .reveal.in { opacity: 1; transform: translateY(0); }
-    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
-
-    /* Responsive */
-
-    /* Tablet — collapse the project grid + capability grid sooner so cards
-       don't get squeezed, and stack the deep-dive layout. */
-    @media (max-width: 1024px) {
-      .caps-wrap { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 900px) {
-      .proj-grid { grid-template-columns: 1fr; gap: 32px; }
-      .d-grid { grid-template-columns: 1fr; gap: 32px; }
-      .d-head { grid-template-columns: 1fr; gap: 6px; margin-bottom: 24px; }
-      .d-content { grid-template-columns: 140px 1fr; gap: 10px 24px; row-gap: 26px; }
-      .awards-grid { grid-template-columns: 1fr; gap: 48px; }
-    }
-
-    /* Phone — stack label above value so Korean body copy gets full width. */
-    @media (max-width: 620px) {
-      header { flex-direction: column; gap: 20px; padding-top: 28px; }
-      nav { width: 100%; }
-      nav ul { width: 100%; flex-wrap: wrap; justify-content: center; gap: 16px 20px; }
-      .d-content { grid-template-columns: 1fr; gap: 6px; row-gap: 24px; }
-      .d-lbl { font-size: 12px; color: var(--accent); padding-top: 0; }
-      .d-val { font-size: 15px; line-height: 1.75; }
-      .d-gallery { aspect-ratio: 16/11; }
-      .caps-wrap { grid-template-columns: 1fr; }
-      .footer-links { gap: 16px 28px; }
-    }
-
-    /* Small phone — tighten edges and nav spacing. */
-    @media (max-width: 400px) {
-      :root { --pad-x: 18px; }
-      nav ul { gap: 12px 16px; }
-    }
-    @media print {
-      body { background: #fff !important; color: #000 !important; }
-      header, footer, .script-accent { display: none !important; }
-      .sec { padding: 40px 0; border-bottom: 1px solid #ccc; page-break-inside: avoid; }
-      .hero { padding: 0 0 40px; }
-      .hero-profile { filter: grayscale(100%) !important; }
-      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      .reveal { opacity: 1 !important; transform: none !important; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>정재훈 | Product Builder</title>
+  <meta name="description" content="데이터를 읽고 사람이 쓰는 제품을 만드는 정재훈의 포트폴리오입니다.">
+  <link rel="stylesheet" href="gallery.css">
 </head>
 <body>
-
   <header>
-    <div class="brand">JUNG JAEHUN</div>
-    <nav>
-      <ul>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#details">Details</a></li>
-        <li><a href="#capabilities">Capabilities</a></li>
-        <li><a href="#awards">Proof</a></li>
-      </ul>
+    <button id="home" type="button" aria-label="첫 화면으로 이동">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M4 4h9v16c0 7-4 11-13 11v-8q4 0 4-4zM17 4h8v12h6V4h8v32h-8V23h-6v13h-8Z"/>
+      </svg>
+      <span>정재훈</span>
+    </button>
+    <nav aria-label="주요 메뉴">
+      <button id="gallery" type="button" aria-pressed="true">전시</button>
+      <button id="index" type="button" aria-pressed="false">목록</button>
+      <button id="about" type="button">소개</button>
+      <a href="https://deephoon.github.io/portfolio/정재훈_통합_이력서_경험기술서.pdf" target="_blank" rel="noopener">이력서</a>
     </nav>
   </header>
 
-  <section class="hero inner reveal">
-    <div class="hero-profile-wrap">
-      <img src="images/profile.png" alt="Jung Jaehun" class="hero-profile" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 320 320\'%3E%3Crect width=\'320\' height=\'320\' fill=\'%23f3f4f6\'/%3E%3C/svg%3E'">
-      <div class="script-accent hero-script">Product Builder</div>
+  <main>
+    <section id="exhibit" aria-label="포트폴리오 전시장">
+      <div id="stage">
+        <canvas id="room" aria-hidden="true"></canvas>
+        <div id="world">
+          <div id="rig"></div>
+        </div>
+      </div>
+
+      <footer>
+        <div id="label" aria-live="polite">
+          <b id="label-title"></b>
+          <span id="label-role"></span>
+        </div>
+        <button id="open" type="button">소개 보기</button>
+
+        <div class="dock">
+          <small id="hint"></small>
+          <div id="tools" role="region" aria-label="작품 위치와 화면 설정">
+            <div id="ticks" role="group" aria-label="작품 순서 선택"></div>
+            <button id="motion" type="button" aria-label="화면 움직임 정지" title="화면 움직임 정지">
+              <svg class="icon-pause" viewBox="0 0 20 20" aria-hidden="true">
+                <rect x="5" y="4" width="3.2" height="12" rx="1"/>
+                <rect x="11.8" y="4" width="3.2" height="12" rx="1"/>
+              </svg>
+              <svg class="icon-play" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M6.5 4L16 10L6.5 16Z"/>
+              </svg>
+            </button>
+            <button id="lab-toggle" type="button" aria-expanded="false" aria-controls="lab-panel" title="첫 화면 패턴 설정 열기">설정</button>
+          </div>
+          <div class="controls">
+            <button id="prev" class="round-btn" type="button" aria-label="이전 작품 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+            <span id="counter"></span>
+            <button id="next" class="round-btn" type="button" aria-label="다음 작품 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+          </div>
+        </div>
+      </footer>
+
+      <div id="lab-panel" hidden role="region" aria-label="첫 화면 패턴 설정">
+        <div class="lab-head">
+          <span class="lab-title">첫 화면 패턴 설정</span>
+          <button id="lab-close" type="button" aria-label="설정 닫기">×</button>
+        </div>
+        <div id="glyph-bar" class="lab-glyphs" role="group" aria-label="배경 패턴 기호 선택">
+          <button type="button" class="glyph-btn" data-preset="0" aria-pressed="true" aria-label="더하기 빼기 패턴(+ −)">+ −</button>
+          <button type="button" class="glyph-btn" data-preset="1" aria-pressed="false" aria-label="0과 1 패턴(0 1)">0 1</button>
+          <button type="button" class="glyph-btn" data-preset="2" aria-pressed="false" aria-label="J와 H 패턴(J H)">J H</button>
+          <button type="button" class="glyph-btn" data-preset="3" aria-pressed="false" aria-label="사선 패턴(/ \)">/ \</button>
+        </div>
+        <div class="lab-row">
+          <span class="lab-label">배경 기호</span>
+          <div class="lab-inputs">
+            <label class="sr-only" for="lab-g0">어두운 칸 기호</label>
+            <input id="lab-g0" type="text" maxlength="2" value="+" autocomplete="off" spellcheck="false">
+            <span class="lab-sep" aria-hidden="true">/</span>
+            <label class="sr-only" for="lab-g1">밝은 칸 기호</label>
+            <input id="lab-g1" type="text" maxlength="2" value="−" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="lab-row">
+          <span class="lab-label">색 조합</span>
+          <div id="lab-swatches" class="lab-swatches" role="group" aria-label="색 조합 선택"></div>
+        </div>
+        <div class="lab-row">
+          <label class="lab-label" for="lab-density">격자 수 <output id="lab-density-val" class="num">36</output></label>
+          <input id="lab-density" type="range" min="18" max="48" step="2" value="36">
+        </div>
+        <div class="lab-actions">
+          <button id="lab-pulse" type="button">물결 효과</button>
+          <button id="lab-reset" type="button">초기화</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" hidden aria-label="전체 작품 목록">
+      <div class="listwrap">
+        <div class="catalog-head">
+          <h1>목록<span>소개 1편, 프로젝트 10편</span></h1>
+        </div>
+        <div id="rows"></div>
+      </div>
+      <aside id="peek" aria-hidden="true">
+        <div class="peek-frame">
+          <canvas id="peek-canvas"></canvas>
+        </div>
+        <div class="peek-meta">
+          <strong id="peek-title"></strong>
+          <span id="peek-role"></span>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <canvas id="curtain" popover="manual" aria-hidden="true" hidden></canvas>
+
+  <dialog aria-label="작품 상세" id="detail">
+    <div class="bar">
+      <button id="close" type="button">닫기</button>
+      <span id="part"></span>
+      <span class="bar-end">
+        <a id="run" target="_blank" rel="noopener" hidden></a>
+        <button id="more" type="button">다음 작품</button>
+      </span>
     </div>
-    
-    <h1 class="hero-title">Translating Problems<br>into Working Products.</h1>
-    <!-- content refined -->
-    <p class="hero-sub">사용자의 모호한 불편을 데이터 기준, AI 질문 흐름, 서비스 구조로 정리하고 실제 작동하는 프로토타입으로 검증합니다. 추천시스템, LLM 서비스, EV 이상 진단, Android 앱 출시 경험에 더해 Jae Me 활동을 통해 AI 결과를 사람들이 이해하고 반응할 수 있는 장면과 메시지로 바꾸는 감각을 키워왔습니다.</p>
-    
-    <div class="hero-links">
-      <a href="mailto:deephoony@gmail.com">EMAIL</a>
-      <a href="https://github.com/deephoon" target="_blank">GITHUB</a>
-      <a href="정재훈_통합_이력서_경험기술서.pdf" target="_blank">RESUME & EXPERIENCE DOC</a>
-    </div>
-  </section>
+    <article></article>
+  </dialog>
 
-  <!-- Visual Project Grid -->
-  <section id="projects" class="sec sec-border inner reveal">
-    <h2 class="section-title">Selected Works</h2>
-    
-    <div class="proj-grid">
-      <!-- added: Gochida Project Card -->
-      <a href="#detail-gochida" class="proj-card">
-        <div class="proj-img-wrap">
-          <img src="images/gochida1.png" alt="Gochida AI repair request app" class="proj-img" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'%3E%3Crect width=\'400\' height=\'300\' fill=\'%23e5e7eb\'/%3E%3C/svg%3E'">
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta">
-            <h3 class="proj-title">고치다 (Gochida)</h3>
-            <span class="proj-num">001</span>
-          </div>
-          <div class="proj-tags">
-            <span class="tag">Founder · Lead</span><span class="tag">AI Product</span><span class="tag">Gemini</span><span class="tag">React Native</span>
-          </div>
-        </div>
-      </a>
+  <dialog id="zoom" aria-label="이미지 크게 보기">
+    <button id="dismiss" type="button">× &nbsp; 닫기</button>
+    <div class="zoom-stage"><img alt=""></div>
+  </dialog>
 
-      <!-- EV Fault -->
-      <a href="#detail-ev" class="proj-card">
-        <div class="proj-img-wrap">
-          <img src="images/ev1.png" alt="EV Fault Co-Pilot" class="proj-img" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'%3E%3Crect width=\'400\' height=\'300\' fill=\'%23e5e7eb\'/%3E%3C/svg%3E'">
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta">
-            <h3 class="proj-title">EV Fault Co-Pilot</h3>
-            <span class="proj-num">002</span>
-          </div>
-          <div class="proj-tags">
-            <span class="tag">AI Reliability</span><span class="tag">Calibration</span><span class="tag">Mobility</span>
-          </div>
-        </div>
-      </a>
-      
-      <!-- 선배챗 -->
-      <a href="#detail-sunbae" class="proj-card">
-        <div class="proj-img-wrap">
-          <img src="images/sunbaechat1.png" alt="선배챗" class="proj-img" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'%3E%3Crect width=\'400\' height=\'300\' fill=\'%23e5e7eb\'/%3E%3C/svg%3E'">
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta">
-            <h3 class="proj-title">선배챗</h3>
-            <span class="proj-num">003</span>
-          </div>
-          <div class="proj-tags">
-            <span class="tag">LLM UX</span><span class="tag">Prompt Structure</span><span class="tag">Career</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- 따따 -->
-      <a href="#detail-ttatta" class="proj-card">
-        <div class="proj-img-wrap">
-          <img src="images/ttatta1.png" alt="따따" class="proj-img" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'%3E%3Crect width=\'400\' height=\'300\' fill=\'%23e5e7eb\'/%3E%3C/svg%3E'">
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta">
-            <h3 class="proj-title">따따 (Ttatta)</h3>
-            <span class="proj-num">004</span>
-          </div>
-          <div class="proj-tags">
-            <span class="tag">Android</span><span class="tag">Retention</span><span class="tag">API Spec</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- 조달머신 -->
-      <a href="#detail-jodal" class="proj-card">
-        <div class="proj-img-wrap">
-          <img src="images/jodal1.png" alt="조달머신" class="proj-img" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'%3E%3Crect width=\'400\' height=\'300\' fill=\'%23e5e7eb\'/%3E%3C/svg%3E'">
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta">
-            <h3 class="proj-title">조달머신</h3>
-            <span class="proj-num">005</span>
-          </div>
-          <div class="proj-tags">
-            <span class="tag">Recommendation</span><span class="tag">Data Labeling</span><span class="tag">Public Data</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- 슈토피아 -->
-      <a href="#detail-shutopia" class="proj-card">
-        <div class="proj-img-wrap">
-          <img src="images/shutopia1.png" alt="슈토피아" class="proj-img" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'%3E%3Crect width=\'400\' height=\'300\' fill=\'%23e5e7eb\'/%3E%3C/svg%3E'">
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta">
-            <h3 class="proj-title">슈토피아</h3>
-            <span class="proj-num">006</span>
-          </div>
-          <div class="proj-tags">
-            <span class="tag">AI Agent</span><span class="tag">Learning UX</span><span class="tag">MVP Roadmap</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- Tomato -->
-      <a href="#detail-tomato" class="proj-card">
-        <div class="proj-img-wrap">
-          <img src="images/Tomato.png" alt="Tomato Focus Ritual" class="proj-img" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'%3E%3Crect width=\'400\' height=\'300\' fill=\'%23e5e7eb\'/%3E%3C/svg%3E'">
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta">
-            <h3 class="proj-title">Tomato Focus Ritual</h3>
-            <span class="proj-num">007</span>
-          </div>
-          <!-- content refined -->
-          <div class="proj-tags">
-            <span class="tag">Personal Project</span><span class="tag">AI Prototyping</span><span class="tag">Interaction</span>
-          </div>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- Deep Dive Text Details -->
-  <section id="details" class="sec sec-border inner reveal">
-    <h2 class="section-title">Deep Dive</h2>
-    
-    <div class="details-list">
-
-      <!-- added: Gochida Deep Dive -->
-      <div id="detail-gochida" class="detail-item">
-        <div class="d-head">
-          <div class="d-role">Team Startup · Founder &amp; Lead / AI Home-Repair Request / React Native · Gemini 2.5 Flash</div>
-          <div class="d-name">고치다 (Gochida)</div>
-        </div>
-        <div class="d-grid">
-          <div class="d-content">
-            <div class="d-lbl">WHY — 왜 시작했나</div>
-            <div class="d-val">
-              <p>고치다는 <strong>숭실대학교 교양 「오픈소스 실전창업」 수업</strong>에서 시작했습니다. 한 학기 동안 실제 팀을 꾸려 아이템 발굴부터 시제품·사업계획까지 창업 전 과정을 실습하는 과목으로, 저는 이 수업에서 <strong>아이템을 직접 제안해 대표이자 총괄·개발 리드로 팀을 이끌었습니다.</strong></p>
-              <p>집의 작은 수리가 필요할 때 사용자는 고장 난 부위의 ‘사진’은 가지고 있지만, 그것을 전문가가 이해할 수 있는 ‘요청서’로 정리하지는 못합니다. 어떤 공종인지, 작업 범위와 방문이 필요한지, 비용이 얼마쯤인지 용어조차 몰라 여러 업체에 같은 사진과 설명을 반복하다 결국 요청을 미루거나 포기합니다.</p>
-              <p>저는 이 불편을 <strong>“사진은 있으나 요청서는 없는 문제”</strong>, 즉 사용자와 전문가 사이의 정보 비대칭 하나로 정의했습니다. 그래서 수리 경험이 적은 2030·1~2인 가구·자취생을 첫 타깃으로, 사진 한 장으로 요청을 시작하게 만드는 것을 출발점으로 삼았습니다.</p>
-            </div>
-
-            <div class="d-lbl">DECISION — 어떤 판단을 했나</div>
-            <div class="d-val">
-              <p>숨고·당근 같은 기존 서비스는 ‘업체 연결’에 강하지만, 사용자가 문제를 스스로 설명할 수 있다는 전제 위에 있습니다. 저는 고치다를 그 연결 <strong>이전 단계</strong>에 놓고, 사진 정보를 요청서로 구조화하는 <strong>‘문제 해결 중심의 중간 계층 — 스마트 시공 가이드’</strong>로 포지셔닝했습니다.</p>
-              <p>핵심 원칙은 두 가지였습니다. 첫째, <strong>AI는 최종 진단·확정 견적 도구가 아니라 요청서 정리 보조 도구</strong>로 한정하고, 사용자가 초안을 확인·수정한 뒤 전달하도록 통제권을 남겼습니다. 둘째, 검증 가능한 범위로 좁혀 방충망·욕실 실리콘·문/문틀·벽지 같은 <strong>저위험·고빈도 공종부터</strong> 다루고, 로그인·결제·실시간 채팅·자동 매칭은 2차 고도화로 분리했습니다.</p>
-            </div>
-
-            <div class="d-lbl">BUILD — 무엇을 만들었나</div>
-            <div class="d-val">
-              <p>React Native·Expo·Expo Router·TypeScript·React Context API로 모바일 1차 시제품을 구성하고, <code>Clean Utility + Warm Trust</code> 디자인 원칙을 Custom Theme로 통일했습니다. 데이터는 <strong>사용자 입력(사진+위치·증상) → 요청 데이터 구조화 → AI 요청서 생성 → 사용자 검토·수정 → 전문가 카드형 응답 → 비교·선택 → 신뢰 데이터 축적</strong>의 7단계로 흐르도록 설계했습니다.</p>
-              <p>AI(Gemini 2.5 Flash)는 사진과 선택 입력을 <strong>공종 후보·작업 방향·방문 필요 여부·비용 감각·요청 문장 초안</strong>으로 정리하고, 전문가는 자유 채팅 대신 <strong>작업 가능 여부·작업 방식·비용 감각·방문 여부·일정·사후관리</strong> 6개 항목의 표준 카드로 응답해 같은 기준으로 비교됩니다. API 실패·지연에도 핵심 흐름이 끊기지 않도록 Mock Fallback을 적용하고, 작업 확인서·보증서를 신뢰 데이터로 쌓는 구조까지 설계했습니다.</p>
-            </div>
-
-            <div class="d-lbl">OUTCOME — 결과는 어땠나</div>
-            <div class="d-val">
-              <p>사진 접수부터 AI 요청서, 검토·수정, 전문가 카드형 비교까지 핵심 흐름을 데모 가능한 1차 시제품으로 완성했습니다. ‘기능이 도는가’가 아니라 ‘효익이 개선되는가’를 보기 위해, <strong>요청 작성 시간 50% 이상 단축 · 요청서 생성 완료율 70% 이상 · 요청서 확인 후 전문가 응답 단계 전환율 40% 이상 · 파일럿 전문가 응답률 60% 이상 · 재사용 의향 40% 이상</strong>을 검증 지표로 정의했습니다.</p>
-              <p>사업 측면에서는 시장을 <strong>TAM 18.0조 · SAM 4.2조 · SOM 320억(원/년)</strong>으로 구조화하고, 협약기간 목표를 가입자 5,000명·전문가 300명·월 거래액 2,000만 원으로 잡았습니다. 수익모델은 전문가 리드 수수료에서 시작해 구독형 → 사용량 기반 AI → B2B SaaS로 단계 확장하는 로드맵으로 설계했습니다.</p>
-            </div>
-
-            <div class="d-lbl">LEARNED — 무엇을 배웠나</div>
-            <div class="d-val">
-              <p>아이디어를 낸 사람으로서, 막연한 불편을 <strong>“사진은 있으나 요청서는 없는 문제”</strong>라는 한 문장으로 정의하고 그것을 포지셔닝·MVP 스코프·검증 지표까지 끝까지 끌고 가는 경험을 했습니다. AI 서비스의 가치는 분석 결과 자체가 아니라, 그 결과가 사용자와 전문가가 <strong>같은 기준으로 이해·비교할 수 있는 구조</strong>(요청서·카드형 응답)로 바뀌는 데서 나온다는 것, 그리고 위험 공종을 의도적으로 제외하는 것처럼 ‘하지 않을 것’을 정하는 판단이 제품 완성도를 지킨다는 것을 배웠습니다.</p>
-            </div>
-          </div>
-          <div class="d-media">
-            <div class="d-gallery">
-              <img src="images/gochida1.png" alt="Gochida home screen and upload flow" class="d-img-main" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'%3E%3Crect width=\'400\' height=\'300\' fill=\'%23e5e7eb\'/%3E%3C/svg%3E'">
-              <img src="images/gochida2.png" alt="Gochida AI analysis and expert comparison" class="d-img-sub" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'%3E%3Crect width=\'400\' height=\'300\' fill=\'%23e5e7eb\'/%3E%3C/svg%3E'">
-            </div>
-            <div class="d-media-caption">사진 기반 AI 분석에서 전문가 상담까지 이어지는 생활시공 요청 플로우</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- EV Fault Details -->
-      <div id="detail-ev" class="detail-item">
-        <div class="d-head">
-          <div class="d-role">AI Reliability System / Mobility Data / 2025</div>
-          <div class="d-name">EV Fault Co-Pilot</div>
-        </div>
-        <div class="d-grid">
-          <div class="d-content">
-            <div class="d-lbl">WHY — 왜 시작했나</div>
-            <div class="d-val">기존 EV 모터 이상 진단 모델은 단순 분류 성능(Accuracy)만 제공할 뿐, 운전자가 실제 도로 위 위기 상황에서 “이 판단을 얼마나 믿어야 하는지”와 “당장 어떻게 대처해야 하는지”를 알려주지 못했습니다. 즉, 모델의 신뢰도 불일치와 설명 가능성 부재가 실서비스 도입의 걸림돌이었습니다.</div>
-            
-            <!-- content refined -->
-            <div class="d-lbl">DECISION — 어떤 판단을 했나</div>
-            <div class="d-val">정확한 모델보다 중요한 것은 사용자가 믿고 행동할 수 있는 신뢰 구조라고 판단했습니다. 그래서 LLM은 진단 주체가 아니라 결과를 풀어 설명하는 설명 계층으로 제한하고, 신뢰도 보정(Calibration)으로 확률을 실제와 맞추며, 의사결정 근거를 시각화(Grad-CAM)하고, CRITICAL 상황은 규칙 기반 즉시 경고로 분리하는 등급별 설명 계층(XAI)을 설계했습니다.</div>
-            
-            <div class="d-lbl">BUILD — 무엇을 만들었나</div>
-            <div class="d-val">모터 전류 데이터의 전처리 및 1D-CNN 분류 모델 학습부터, Temperature Scaling 기법을 적용한 신뢰도(ECE) 보정, Grad-CAM 기반 주파수 기여도 시각화, 그리고 진단 결과를 설명해주는 LLM Co-Pilot 인터페이스까지 연결하는 End-to-End 파이프라인을 단독으로 설계하고 구현했습니다. 특히 치명적 위험(CRITICAL) 상황에서는 LLM의 환각을 방지하기 위해 규칙 기반(Rule-based) 즉시 경고로 전환하는 이중 안전장치를 설계했습니다.</div>
-            
-            <div class="d-lbl">OUTCOME — 결과는 어땠나</div>
-            <div class="d-val">이상 진단 분류 정확도 0.9765를 달성했으며, Temperature Scaling을 통해 신뢰도 오차(ECE)를 기존 0.082에서 0.017로 78.8% 개선하여 실제 확률과 일치시켰습니다. 또한 모델이 모터 전류의 어떤 특성(예: 냉각수 온도, 인버터 전압 변동 등)에 기여했는지를 설명 가능한 형태로 시각화하는 Streamlit 기반의 이상 진단 시뮬레이터를 완수했습니다.</div>
-  
-            <!-- content refined -->
-            <div class="d-lbl">LEARNED — 무엇을 배웠나</div>
-            <div class="d-val">AI 시스템의 실질적 가치는 모델 성능 지표가 아니라, 사용자가 결과를 이해하고 행동으로 옮길 수 있는 설명 구조와 신뢰도 보정에 달려 있음을 배웠습니다. 그 뒤로는 모델보다 먼저 "사용자가 왜 이 결과를 믿어야 하는지"를 정의하게 되었습니다.</div>
-          </div>
-          <div class="d-media">
-            <div class="d-gallery">
-              <img src="images/ev2.png" alt="EV Fault Co-Pilot System Dashboard" class="d-img-main">
-              <img src="images/ev-thesis.png" alt="EV Fault Thesis Data" class="d-img-sub">
-            </div>
-            <div class="d-media-caption">EV 구동계 이상 진단 시스템 및 연구 데이터</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SunbaeChat Details -->
-      <div id="detail-sunbae" class="detail-item">
-        <div class="d-head">
-          <div class="d-role">LLM UX / Prompt Structure / 2024.11–2025.01</div>
-          <div class="d-name">선배챗</div>
-        </div>
-        <div class="d-grid">
-          <div class="d-content">
-            <div class="d-lbl">WHY — 왜 시작했나</div>
-            <div class="d-val">진로 정보는 이미 많지만, 사용자는 여전히 “무엇부터 해야 할지 모르겠다”는 문제를 겪습니다. 기존 GPT 답변은 사용자의 전공, 흥미, 현재 상태를 충분히 묻지 않은 채 일반론적 조언으로 흐르는 경우가 많았습니다. 문제는 답변 품질보다, 답변 전에 사용자의 상태를 구조화하지 못하는 흐름에 있었습니다.</div>
-            
-            <div class="d-lbl">DECISION — 어떤 판단을 했나</div>
-            <div class="d-val">GPT가 바로 답하지 않고 먼저 묻도록 구조를 바꿨습니다. 전공, 흥미, 성향, 현재 고민을 순차적으로 파악한 뒤, 사용자의 상태에 맞는 3개월 단위 로드맵을 제안하는 구조로 설계했습니다.</div>
-            
-            <div class="d-lbl">BUILD — 무엇을 만들었나</div>
-            <div class="d-val">AI 서비스 기획과 프롬프트 구조 설계를 맡아 세부 프롬프트 지침 20개를 구성했습니다. 역할 설정, 정보 수집 방식, 출력 형식, 금지사항, 추가 질문 로직을 나누고, 진입 부담을 낮추기 위한 대화 스타터 4개와 3개 유즈케이스 검증 흐름을 설계했습니다.</div>
-            
-            <div class="d-lbl">OUTCOME — 결과는 어땠나</div>
-            <div class="d-val">FastCampus GALA 2024 ChatGPT 활용 사례 부문 우수상을 수상했습니다. 결과물은 단순 답변형 챗봇이 아니라, 사용자 맥락 수집 → 상태 정리 → 실행 가능한 로드맵 제안으로 이어지는 양방향 진로 설계 서비스였습니다.</div>
-  
-            <!-- content refined -->
-            <div class="d-lbl">LEARNED — 무엇을 배웠나</div>
-            <div class="d-val">LLM 서비스의 품질은 모델 자체보다 질문 흐름과 사용자 맥락 수집 구조에서 결정된다는 점을 배웠습니다. 이 경험은 AI가 사람의 막연한 문제를 어떻게 구체화해야 하는지에 대한 설계 경험이 되었고, 이후에는 어떤 서비스든 출력보다 먼저 사용자 상태와 입력 맥락을 정의하게 되었습니다.</div>
-          </div>
-          <div class="d-media">
-            <div class="d-gallery">
-              <img src="images/sunbaechat3.png" alt="선배챗 온보딩 흐름" class="d-img-main">
-              <img src="images/sunbaechat2.png" alt="선배챗 3개월 로드맵 UI" class="d-img-sub">
-            </div>
-            <div class="d-media-caption">사용자 상태 진단 및 양방향 진로 로드맵 설계 과정</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Ttatta Details -->
-      <div id="detail-ttatta" class="detail-item">
-        <div class="d-head">
-          <div class="d-role">Android / Product Execution / 2024.12–2025.02</div>
-          <div class="d-name">따따 (Ttatta)</div>
-        </div>
-        <div class="d-grid">
-          <div class="d-content">
-            <div class="d-lbl">WHY — 왜 시작했나</div>
-            <div class="d-val">기록 앱은 기능을 구현하는 것보다 사용자가 계속 기록하게 만드는 구조가 중요합니다. 위치 저장, 사진 첨부, 메모 기능이 있어도 기록이 쌓이는 감각이 없으면 사용자는 금방 이탈합니다. 동시에 8인 팀이 병렬로 개발하면서 API 해석과 UI 상태 기준이 흔들릴 위험이 있었습니다.</div>
-            
-            <div class="d-lbl">DECISION — 어떤 판단을 했나</div>
-            <div class="d-val">제품 관점에서는 기록 행동이 캐릭터 성장으로 이어지는 리텐션 루프를 제안했습니다. 개발 관점에서는 빠른 구현보다 API 명세 규칙과 Loading, Empty, Error, Success 상태 정의를 먼저 맞추는 것이 중요하다고 판단했습니다.</div>
-            
-            <div class="d-lbl">BUILD — 무엇을 만들었나</div>
-            <div class="d-val">Android 개발을 맡아 카카오 SDK 로그인, 인증 상태 관리, 토큰 재발급, 세션 유지 흐름을 구현했습니다. ViewModel 기반 단방향 StateFlow 구조를 적용했고, Backend 팀과 API 명세 및 토큰 만료 처리 기준을 조율했습니다.</div>
-            
-            <div class="d-lbl">OUTCOME — 결과는 어땠나</div>
-            <div class="d-val">UMC 7기 전국 데모데이 최우수상을 수상했고, Google Play Store에 실제 출시했습니다. 1,087 커밋 규모의 팀 협업 과정에서 API 명세 규칙과 UI 상태 기준을 정리하며 프로젝트 실행 기준을 만드는 경험을 했습니다.</div>
-  
-            <div class="d-lbl">LEARNED — 무엇을 배웠나</div>
-            <div class="d-val">좋은 제품은 기능 수가 아니라 사용자의 행동이 다음 행동으로 이어지는 구조에서 나온다는 점을 배웠습니다. 또한 팀 개발에서는 코드 자체보다 API 명세, 상태 정의, 예외 처리 기준처럼 눈에 보이지 않는 합의가 완성도를 좌우한다는 것을 경험했습니다.</div>
-          </div>
-          <div class="d-media">
-            <div class="d-gallery">
-              <img src="images/ttatta2.png" alt="따따 메인 화면" class="d-img-main">
-              <img src="images/ttatta3.png" alt="따따 기록 상세 화면" class="d-img-sub">
-            </div>
-            <div class="d-media-caption">위치 기반 추억 기록 앱 '따따' 서비스 UI</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Jodal Details -->
-      <div id="detail-jodal" class="detail-item">
-        <div class="d-head">
-          <div class="d-role">Data Analysis / Recommendation / 2022.03–2022.04</div>
-          <div class="d-name">조달머신</div>
-        </div>
-        <div class="d-grid">
-          <div class="d-content">
-            <div class="d-lbl">WHY — 왜 시작했나</div>
-            <div class="d-val">나라장터에는 많은 거래 데이터가 있었지만 추천 기능은 없었고, 구매는 상위 노출 업체에 반복적으로 집중됐습니다. 일반 커머스처럼 구매빈도를 기준으로 추천하면 기존 쏠림을 더 강화할 수 있었습니다. 공공조달에서는 “많이 팔린 것”보다 “정책적으로 의미 있는 추천”을 먼저 정의해야 했습니다.</div>
-            
-            <div class="d-lbl">DECISION — 어떤 판단을 했나</div>
-            <div class="d-val">알고리즘을 먼저 고르지 않고, 이 플랫폼에서 좋은 추천이 무엇인지부터 정의했습니다. 의무구매 대상 품목에는 +10, 우선구매 대상 품목에는 +1을 부여하는 정책 반영형 평점 체계를 설계해 데이터 입력 기준을 바꿨습니다.</div>
-            
-            <div class="d-lbl">BUILD — 무엇을 만들었나</div>
-            <div class="d-val">4인 팀에서 데이터 분석과 추천시스템 설계를 맡았습니다. 나라장터 데이터셋을 병합·전처리하고 사용자-품목 피벗테이블을 구성했습니다. 잠재요인 협업 필터링과 아이템 기반 협업 필터링을 비교했고, 10개 세부품목 기준 교차 검증을 진행했습니다.</div>
-            
-            <div class="d-lbl">OUTCOME — 결과는 어땠나</div>
-            <div class="d-val">잠재요인 협업 필터링으로 RMSE 0.21을 달성했고, 아이템 기반 협업 필터링 RMSE 0.78 대비 73% 개선했습니다. 이 결과로 조달청·한국지능시스템학회 공공빅데이터 경진대회 최우수상을 수상했습니다.</div>
-  
-            <div class="d-lbl">LEARNED — 무엇을 배웠나</div>
-            <div class="d-val">AI/ML 프로젝트에서 모델 선택보다 입력 기준 정의가 먼저라는 점을 배웠습니다. 이후 프로젝트에서도 바로 모델이나 기능으로 들어가기보다, 데이터가 무엇을 의미하는지와 어떤 기준을 최적화해야 하는지를 먼저 확인하게 되었습니다.</div>
-          </div>
-          <div class="d-media">
-            <div class="d-gallery">
-              <img src="images/jodal2.png" alt="조달추천 평점 분포 분석" class="d-img-main">
-              <img src="images/jodal1.png" alt="조달머신 대시보드" class="d-img-sub">
-            </div>
-            <div class="d-media-caption">공공조달 정책 가중치를 반영한 추천 모델 검증</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Shutopia Details -->
-      <div id="detail-shutopia" class="detail-item">
-        <div class="d-head">
-          <div class="d-role">AI Service Concept / Learning UX / 2025.01–2025.02</div>
-          <div class="d-name">슈토피아 (SSU:TOPIA)</div>
-        </div>
-        <div class="d-grid">
-          <div class="d-content">
-            <div class="d-lbl">WHY — 왜 시작했나</div>
-            <div class="d-val">기존 AI 학습 도구는 대부분 AI가 학생에게 설명하는 단방향 구조입니다. 하지만 실제 이해는 설명을 듣는 순간보다, 스스로 설명하고 막히는 지점을 확인하는 과정에서 더 분명해집니다. 그래서 학생이 AI에게 배우는 것이 아니라, 학생이 AI를 가르치며 학습하는 구조를 제안했습니다.</div>
-            
-            <div class="d-lbl">DECISION — 어떤 판단을 했나</div>
-            <div class="d-val">핵심은 역학습 구조였습니다. 학생이 AI 펫에게 개념을 설명하면 설명 로그가 쌓이고, 이 로그가 AI 펫의 성장과 난이도 조정으로 이어지도록 설계했습니다. 사용자 행동이 시스템 상태를 바꾸는 구조를 만드는 것이 목표였습니다.</div>
-            
-            <div class="d-lbl">BUILD — 무엇을 만들었나</div>
-            <div class="d-val">AI 서비스 기획과 기술 아키텍처 설계를 맡아 GPT-4, LangChain, Vector DB, PPO, Unity 2D 기반 구조를 제안했습니다. 3~6개월 MVP와 6~12개월 확장 범위를 구분하고, 실제 검증 가능한 첫 단계부터 로드맵을 구성했습니다.</div>
-            
-            <div class="d-lbl">OUTCOME — 결과는 어땠나</div>
-            <div class="d-val">제1회 숭실 재학생 학습법 경진대회 AI 아이디어톤 최우수상을 수상했습니다. 단, 이 프로젝트는 구현 설계 단계였고 실제 코드 구현은 미진행이므로, 포트폴리오에서도 서비스 콘셉트와 MVP 설계 경험으로 명확히 구분합니다.</div>
-  
-            <div class="d-lbl">LEARNED — 무엇을 배웠나</div>
-            <div class="d-val">AI 서비스는 좋은 모델 하나로 완성되는 것이 아니라, 사용자의 행동이 시스템 안에 남아 다음 경험을 바꾸는 구조가 필요하다는 점을 배웠습니다. 동시에 구현하지 않은 부분은 과장하지 않고, 검증 가능한 것과 이후 확장할 것을 구분하는 태도도 중요하다는 것을 배웠습니다.</div>
-          </div>
-          <div class="d-media">
-            <div class="d-gallery">
-              <img src="images/shutopia2.png" alt="슈토피아 서비스 아키텍처" class="d-img-main">
-              <img src="images/shutopia3.png" alt="슈토피아 역학습 화면" class="d-img-sub">
-            </div>
-            <div class="d-media-caption">AI 역학습 플랫폼 구조 설계 및 인터페이스 컨셉</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tomato Details -->
-      <div id="detail-tomato" class="detail-item">
-        <div class="d-head">
-          <div class="d-role">Creative Prototype / Interaction Design / 2025</div>
-          <div class="d-name">Tomato Focus Ritual</div>
-        </div>
-        <div class="d-grid">
-          <!-- content refined -->
-          <div class="d-content">
-            <div class="d-lbl">WHY — 왜 시작했나</div>
-            <div class="d-val">기존 25분 포모도로 타이머는 개인의 집중 리듬이나 몰입 상태를 반영하지 못합니다. "집중은 유동적인데 타이머는 왜 정적일까?"라는 의문에서, 개인 생산성 문제를 AI 활용과 인터랙션 디자인으로 다뤄보는 개인 프로젝트를 기획했습니다.</div>
-
-            <div class="d-lbl">DECISION — 어떤 판단을 했나</div>
-            <div class="d-val">기획, 디자인, 프론트엔드, AI 연동을 혼자 빠르게 검증하기 위해 AI 도구를 설계 파트너로 활용하는 방식을 택했습니다. 코드를 직접 한 줄씩 쌓기보다 의도와 아키텍처를 AI에 제시하고 결과물을 조율하며, 3D 시각화와 세션 추천 로직의 결합을 빠른 프로토타입으로 만들어 보기로 했습니다.</div>
-
-            <div class="d-lbl">BUILD — 무엇을 만들었나</div>
-            <div class="d-val">Vite와 Three.js로 몰입감을 더하는 3D 타이머 스테이지를 구성하고, 과거 집중 기록을 바탕으로 다음 세션 길이를 제안하는 추천 로직을 붙였습니다. 프레임 최적화부터 3D 카메라 궤적 연산까지 AI를 설계 파트너로 두고 조율하며 작동하는 형태로 구현했습니다.</div>
-
-            <div class="d-lbl">OUTCOME — 결과는 어땠나</div>
-            <div class="d-val">단순한 타이머가 아니라, 개인의 몰입 주기를 제안하는 인터랙션 프로토타입을 완성했습니다. AI를 설계 파트너로 활용해 1인으로도 시각적 완성도와 추천 로직을 함께 검증할 수 있었던 실험이었습니다.</div>
-
-            <div class="d-lbl">LEARNED — 무엇을 배웠나</div>
-            <div class="d-val">AI 도구를 코드 생성용으로만 쓰지 않고 의도와 구조를 함께 다듬는 설계 파트너로 활용할 때, 개인 프로젝트의 검증 속도가 크게 달라진다는 점을 배웠습니다. 작은 개인 실험이라도 의도·구조·학습을 명확히 남기는 것이 다음 작업으로 이어진다는 것도 확인했습니다.</div>
-          </div>
-          <div class="d-media">
-            <div class="d-gallery">
-              <img src="images/Tomato1.png" alt="Tomato 3D Focus 렌더링 메인" class="d-img-main">
-              <img src="images/Tomato.png" alt="Tomato 세부 대시보드" class="d-img-sub">
-            </div>
-            <div class="d-media-caption">AI를 설계 파트너로 활용해 만든 3D 포모도로 인터랙션 실험</div>
-            <!-- added: Tomato live demo CTA -->
-            <div class="hero-links" style="justify-content: flex-end; margin-top: 8px;">
-              <a href="https://deephoon.github.io/Tomato/" target="_blank" rel="noopener">체험해보기 →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- added: Jae Me Creative Lab -->
-      <!-- content refined -->
-      <div id="detail-jaeme" class="detail-item">
-        <div class="d-head">
-          <div class="d-role">AI Creative Direction / Content Planning / Personal Lab</div>
-          <div class="d-name">Jae Me — Personal AI Creative Lab</div>
-        </div>
-        <div class="d-grid">
-          <div class="d-content">
-            <div class="d-lbl">WHY — 왜 운영했나</div>
-            <div class="d-val">AI 도구는 누구나 쓸 수 있지만, 결과물이 사람의 기억에 남으려면 장면의 의도, 메시지의 각도, 사운드와 배포 방식까지 함께 설계되어야 합니다. Jae Me는 AI를 단순 생성 도구가 아니라, 아이디어를 감각적 경험으로 번역하는 개인 실험실로 운영해온 활동입니다.</div>
-
-            <div class="d-lbl">DECISION — 어떤 판단을 했나</div>
-            <div class="d-val">AI 이미지를 많이 만드는 것보다, 하나의 콘텐츠가 어떤 세계관과 감정을 남겨야 하는지를 먼저 정의했습니다. 패션, 시네마, 역사적 상상, 브랜드 광고, 음악 요소를 결합하되 콘텐츠마다 한 가지 명확한 컨셉과 메시지가 보이도록 구성했습니다.</div>
-
-            <div class="d-lbl">BUILD — 무엇을 만들었나</div>
-            <div class="d-val">AI 이미지·영상 생성 도구로 시네마틱 광고, 패션 필름, 역사 기반 프래그먼트, 브랜드 Spec Ad 형태의 콘텐츠를 기획했습니다. 장면 생성뿐 아니라 제목, 캡션, 톤앤매너, 사운드, 릴스 흐름까지 함께 설계해 콘텐츠가 하나의 경험으로 읽히도록 구성했습니다.</div>
-
-            <div class="d-lbl">OUTCOME — 결과는 어땠나</div>
-            <div class="d-val">복잡한 아이디어를 짧은 장면과 문장으로 압축하는 훈련을 할 수 있었습니다. 특히 기술 결과물을 그대로 보여주는 대신, 사람들이 멈춰 보고 이해하고 반응할 수 있는 전달 구조로 바꾸는 감각을 키웠습니다.</div>
-
-            <div class="d-lbl">LEARNED — 무엇을 배웠나</div>
-            <div class="d-val">AI 결과물의 품질은 생성 기술만으로 결정되지 않습니다. 무엇을 보여줄지보다 왜 보여주는지, 어떤 순서와 톤으로 전달할지, 사용자가 어떤 감정으로 받아들일지를 함께 설계해야 결과가 기억에 남습니다. 이 경험은 이후 AI 서비스와 프로덕트를 설계할 때도 설명 구조와 사용자 인식 흐름을 먼저 고민하게 만든 기반이 되었습니다.</div>
-          </div>
-          <div class="d-media">
-            <div class="d-gallery">
-              <img src="images/jaeme-mib.png" alt="Jae Me AI visual storytelling content" class="d-img-main" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'%3E%3Crect width=\'400\' height=\'300\' fill=\'%23e5e7eb\'/%3E%3C/svg%3E'">
-              <img src="images/jaeme-logo.png" alt="Jae Me personal AI creative lab logo" class="d-img-sub" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'%3E%3Crect width=\'400\' height=\'300\' fill=\'%23e5e7eb\'/%3E%3C/svg%3E'">
-            </div>
-            <div class="d-media-caption">AI로 생성한 장면을 카피·사운드·릴스 흐름으로 확장한 개인 크리에이티브 실험</div>
-            <!-- added: Instagram CTA -->
-            <div class="hero-links" style="justify-content: flex-end; margin-top: 8px;">
-              <a href="https://www.instagram.com/jaae_mee/" target="_blank" rel="noopener">View Jae Me on Instagram →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Capabilities -->
-  <section id="capabilities" class="sec inner reveal">
-    <h2 class="section-title">Capabilities</h2>
-    
-    <!-- content refined -->
-    <div class="caps-wrap">
-      <div class="cap-box">
-        <div class="cap-icon">01</div>
-        <h3 class="cap-title">Problem Framing</h3>
-        <p class="cap-desc">사용자의 모호한 불편을 기능 요구사항으로 바로 바꾸지 않고, 맥락·행동·데이터 기준으로 다시 정의합니다.</p>
-      </div>
-      <div class="cap-box">
-        <div class="cap-icon">02</div>
-        <h3 class="cap-title">AI Flow Design</h3>
-        <p class="cap-desc">AI가 언제 질문하고, 언제 판단하고, 언제 설명해야 하는지 서비스 흐름 안에서 설계합니다.</p>
-      </div>
-      <div class="cap-box">
-        <div class="cap-icon">03</div>
-        <h3 class="cap-title">Data Definition</h3>
-        <!-- content refined -->
-        <p class="cap-desc">모델을 고르기 전에 데이터가 무엇을 의미하는지, 어떤 필드·평가 기준·신뢰 기준이 필요한지 먼저 정의합니다.</p>
-      </div>
-      <div class="cap-box">
-        <div class="cap-icon">04</div>
-        <!-- content refined -->
-        <h3 class="cap-title">LLM / Multimodal Interaction</h3>
-        <p class="cap-desc">LLM과 멀티모달 AI가 사용자 입력을 어떻게 해석하고, 어떤 구조화된 결과로 반환해야 하는지 질문 흐름과 출력 스키마를 설계합니다.</p>
-      </div>
-      <div class="cap-box">
-        <div class="cap-icon">05</div>
-        <!-- content refined -->
-        <h3 class="cap-title">Rapid Prototyping &amp; UX State</h3>
-        <p class="cap-desc">기획 문서에서 멈추지 않고 React Native, Streamlit, Web UI 등으로 작동하는 형태를 빠르게 만들고, Loading·Empty·Error·Success 상태까지 설계합니다.</p>
-      </div>
-      <div class="cap-box">
-        <div class="cap-icon">06</div>
-        <!-- content refined -->
-        <h3 class="cap-title">AI Communication &amp; Trust Design</h3>
-        <p class="cap-desc">AI 결과가 사용자의 행동으로 이어지려면 설명 구조와 신뢰 기준이 필요하다고 봅니다. Jae Me와 고치다 경험을 통해 AI 결과를 사람이 이해하고 판단할 수 있는 메시지와 UX로 바꾸는 감각을 키웠습니다.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Awards & Experience -->
-  <section id="awards" class="sec inner reveal">
-    <h2 class="section-title">Proof of Execution</h2>
-    
-    <div class="awards-grid">
-      <div>
-        <h3 class="d-name" style="margin-bottom: 24px;">Awards</h3>
-        <table class="aw-table">
-          <tr>
-            <td>2025</td>
-            <td>UMC 7기 데모데이 <strong>최우수상</strong> (따따)</td>
-          </tr>
-          <tr>
-            <td>2025</td>
-            <td>숭실대 AI 아이디어톤 <strong>최우수상</strong> (슈토피아)</td>
-          </tr>
-          <tr>
-            <td>2024</td>
-            <td>패스트캠퍼스 GALA <strong>우수상</strong> (선배챗)</td>
-          </tr>
-          <tr>
-            <td>2022</td>
-            <td>조달청 공공빅데이터 <strong>최우수상</strong> (조달머신)</td>
-          </tr>
-        </table>
-      </div>
-      <div>
-        <h3 class="d-name" style="margin-bottom: 24px;">Experience</h3>
-        <table class="aw-table">
-          <tr>
-            <td>25.03-09</td>
-            <td>구름톤 유니브 숭실대 4기 <strong>전체 부대표 / Android 파트장</strong><br><span style="font-size:12px; color:var(--text-muted); display:inline-block; margin-top:4px;">멀티 파트 협업 환경에서 운영 기준과 Android 학습 흐름을 설계</span></td>
-          </tr>
-          <tr>
-            <td>21.07-현재</td>
-            <td>명품매장 가드 · 그리터 <strong>JH Communication</strong><br><span style="font-size:12px; color:var(--text-muted); display:inline-block; margin-top:4px;">매장 입구 안내와 방문객 응대를 통해 초면 커뮤니케이션과 거리감 조정 경험 축적</span></td>
-          </tr>
-          <tr>
-            <td>2020-21</td>
-            <td>숭실대학교 중앙밴드동아리 SOMA <strong>회장 · 보컬</strong><br><span style="font-size:12px; color:var(--text-muted); display:inline-block; margin-top:4px;">동아리 운영과 공연 준비를 조율하고, 무대 경험을 통해 사람 앞에서 전달하는 태도 형성</span></td>
-          </tr>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="script-accent footer-script">Thank You</div>
-    
-    <div class="footer-links inner">
-      <a href="mailto:deephoony@gmail.com">Email Me</a>
-      <a href="https://github.com/deephoon" target="_blank">View GitHub</a>
-      <a href="#top">Back to Top</a>
-    </div>
-    <div class="copyright">
-      &copy; 2026 Jung Jaehun. All rights reserved.
-    </div>
-  </footer>
-
-  <script>
-    // Reveal Animations
-    document.addEventListener('DOMContentLoaded', () => {
-      const revealEls = Array.from(document.querySelectorAll('.reveal'));
-      const reveal = el => el.classList.add('in');
-
-      // Reveal anything already in or above the viewport.
-      // This guarantees nothing stays invisible after an anchor/hash jump
-      // (e.g. clicking a project card that scrolls deep into a section).
-      const revealInView = () => {
-        revealEls.forEach(el => {
-          if (el.classList.contains('in')) return;
-          const r = el.getBoundingClientRect();
-          if (r.top < window.innerHeight * 0.95 && r.bottom > 0) reveal(el);
-        });
-      };
-
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              reveal(entry.target);
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0, rootMargin: "0px 0px -5% 0px" });
-        revealEls.forEach(el => observer.observe(el));
-      } else {
-        revealEls.forEach(reveal);
-      }
-
-      // Fallbacks so a fragment jump never leaves a section blank.
-      revealInView();
-      window.addEventListener('scroll', revealInView, { passive: true });
-      window.addEventListener('load', revealInView);
-      window.addEventListener('hashchange', () => setTimeout(revealInView, 50));
-      [100, 300, 600, 1000].forEach(t => setTimeout(revealInView, t));
-    });
-  </script>
+  <noscript>포트폴리오를 보려면 자바스크립트를 활성화해 주세요. <a href="https://deephoon.github.io/portfolio/">기존 포트폴리오 보기</a></noscript>
+  <script src="gallery.js"></script>
 </body>
 </html>
