@@ -131,57 +131,57 @@ const WORK_THEMES = {
     heroImg: { key: 'profile', alt: '정재훈 프로필 사진' }
   },
   baseball: {
-    glow: '#c98bff',
+    glow: '#a99bb8',
     media: 'wide',
     heroImg: { key: 'bb-pitch', alt: '대표 투구 3D 동작 재생 화면', cropTl: true }
   },
   plc: {
-    glow: '#5fb8ff',
+    glow: '#8ea8bb',
     media: 'wide',
     heroImg: { key: 'plc-stage', alt: 'PLC Guide 자기유지 실습 3D 컨베이어 화면' }
   },
   gochida: {
-    glow: '#7088ff',
+    glow: '#9099b6',
     media: 'cutout',
     fit: 'contain',
     heroImg: { key: 'gochida2', alt: '사진으로 수리 요청을 시작하는 고치다 홈 화면' }
   },
   ev: {
-    glow: '#ff6f61',
+    glow: '#b98d85',
     media: 'wide',
     fit: 'contain',
     heroImg: { key: 'ev2', alt: '이상 진단 시뮬레이터 위험 경고 화면' }
   },
   sunbae: {
-    glow: '#e3b878',
+    glow: '#b9a684',
     media: 'tall',
     heroImg: { key: 'sunbaechat3', alt: '2024 GALA 우수상 상장' }
   },
   ttatta: {
-    glow: '#ff9a80',
+    glow: '#bd9f92',
     media: 'wide',
     focusX: 0,
     heroImg: { key: 'ttatta2', alt: '지도와 사진으로 기록을 남기는 따따 메인 화면' }
   },
   jodal: {
-    glow: '#57d3a4',
+    glow: '#8fae9f',
     media: 'wide',
     fit: 'contain',
     heroImg: { key: 'jodal1', alt: '추천 결과와 나라장터 적용 예시 화면' }
   },
   shutopia: {
-    glow: '#7cc4ff',
+    glow: '#9bafbd',
     media: 'wide',
     heroImg: { key: 'shutopia2', alt: '숭실대 캠퍼스 배경의 서비스 구상 화면' }
   },
   tomato: {
-    glow: '#ff5a48',
+    glow: '#b5877c',
     media: 'wide',
     focusX: 0,
     heroImg: { key: 'Tomato1', alt: '3D 도형과 타이머를 함께 보여 주는 집중 화면' }
   },
   jaeme: {
-    glow: '#cfc7b6',
+    glow: '#b8b2a5',
     media: 'tall',
     heroImg: { key: 'jaeme-mib', alt: '영화 속 주인공 분위기의 AI 영상 썸네일' }
   }
@@ -196,7 +196,7 @@ const WORK_LAYOUT_KIND = {
 
 // 소개 지면 데이터 정의
 const ABOUT_DATA = {
-  lead: '처음 다루는 분야라면 작동하는 화면부터 직접 만들어 봅니다. 사람들이 어디서 막히는지 보고, 그 부분을 고쳐 나갑니다.',
+  lead: '모든 작품과 프로젝트는 사용자를 생각하며 직접 디자인하고 개발했습니다. 처음 다루는 분야라면 작동하는 화면부터 만들고, 사람들이 막히는 부분을 고쳐 나갑니다.',
   links: [
     { label: '이메일', href: 'mailto:deephoony@gmail.com', external: false },
     { label: 'GitHub', href: 'https://github.com/deephoon', external: true },
@@ -245,7 +245,7 @@ const PROJECT_STORIES = {
       ['677', '건', '스윙 기록'],
       ['198', '명', '선수']
     ],
-    cta: { label: 'Baseball Chain 실행', href: 'https://baseball-chain.vercel.app/' },
+    cta: { label: 'Baseball Chain 실행', href: 'https://baseball-chain.vercel.app/', invite: '투구와 스윙을 프레임 단위로 직접 넘겨 보세요.' },
     facts: [
       ['구분', '개인 프로젝트'],
       ['맡은 일', '기획, 데이터 분석, 3D 웹 개발'],
@@ -280,7 +280,7 @@ const PROJECT_STORIES = {
     stats: [
       ['21', '강', '브라우저 실습']
     ],
-    cta: { label: 'PLC Guide 실행', href: 'https://plc-guide.vercel.app/' },
+    cta: { label: 'PLC Guide 실행', href: 'https://plc-guide.vercel.app/', invite: '기동 버튼을 눌러 회로가 이어지는 과정을 직접 확인해 보세요.' },
     facts: [
       ['구분', '개인 프로젝트'],
       ['맡은 일', '기획, 3D 설비 시각화, 21강 콘텐츠와 자동 테스트 구현'],
@@ -446,17 +446,17 @@ const PROJECT_STORIES = {
   },
 
   tomato: {
-    statement: '모든 사람의 집중 시간이 25분일 수는 없습니다. AI 모델 대신 지난 집중 기록을 규칙으로 계산해 다음 목표 시간을 제안합니다.',
-    cta: { label: 'Tomato 실행', href: 'https://deephoon.github.io/Tomato/' },
+    statement: '생산성을 높이고 싶어 직접 만든 웹 타이머입니다. 지난 집중 기록을 바탕으로 다음 목표 시간을 제안합니다.',
+    cta: { label: 'Tomato 실행', href: 'https://deephoon.github.io/Tomato/', invite: '오늘 한번 집중해볼까요?' },
     facts: [
       ['기간', '2025'],
       ['구분', '개인 프로젝트'],
       ['맡은 일', '기획, 인터랙션 디자인, 프론트엔드 개발'],
       ['기술', 'Three.js, Vite, Supabase']
     ],
-    headings: ['3D 웹 집중 타이머', '25분으로 묶기 어려운 집중 시간', '지난 기록 규칙과 3D 화면', '브라우저 웹 타이머 배포'],
+    headings: ['3D 웹 집중 타이머', '생산성을 높이려고 만든 도구', '지난 기록 규칙과 3D 화면', '브라우저 웹 타이머 배포'],
     what: '집중하는 동안 3D 도형이 천천히 움직이며 몰입을 돕습니다. 세션이 끝나면 집중한 시간을 저장해 다음 목표 시간을 계산합니다.',
-    problem: '기존 25분 포모도로 타이머는 그날 컨디션이나 평소 집중 시간을 반영하지 못합니다. 사람마다 집중할 수 있는 시간이 다른데도 늘 25분만 반복했습니다.',
+    problem: '제 생산성을 높이려고 만들었습니다. 브라우저만 열면 바로 집중을 시작할 수 있도록 웹으로 구현했습니다.',
     how: '3D 타이머 화면을 만들고 집중 기록을 데이터베이스에 저장했습니다. 다음 목표 시간은 AI 모델 대신 지난 기록으로 계산하는 규칙을 썼습니다. 3D 카메라 움직임과 프레임 최적화까지 혼자 다듬었습니다.',
     outcome: '브라우저에서 바로 쓸 수 있는 웹 서비스를 배포했습니다. 기록 저장부터 다음 시간 제안까지 한 화면에서 이어지게 만들었습니다.',
     afterWhat: {
@@ -466,7 +466,7 @@ const PROJECT_STORIES = {
 
   jaeme: {
     statement: '이미지를 만들기 전에 남길 인상을 한 문장으로 먼저 정합니다. 장면과 문장, 사운드는 모두 그 한 문장에 맞춰 편집합니다.',
-    cta: { label: '인스타그램에서 보기', href: 'https://www.instagram.com/jaae_mee/' },
+    cta: { label: '인스타그램에서 보기', href: 'https://www.instagram.com/jaae_mee/', invite: '완성한 영상은 인스타그램에서 이어서 보실 수 있습니다.' },
     facts: [
       ['구분', '개인 창작 활동'],
       ['맡은 일', '콘텐츠 기획, AI 이미지와 영상 제작, 릴스 편집'],
@@ -644,7 +644,7 @@ function setTone(id) {
 // 글자 폭을 재서 주어진 너비에 꽉 차는 크기 계산. 좁은 화면은 가장 긴 단어 기준
 const measureCtx = document.createElement('canvas').getContext('2d');
 function fitTitleSize(text, avail, max, byWord = false) {
-  measureCtx.font = '600 100px Pretendard, "Apple SD Gothic Neo", sans-serif';
+  measureCtx.font = '400 100px "Gallery Sans", "Apple SD Gothic Neo", sans-serif';
   const parts = byWord ? text.split(' ') : [text];
   const widest = Math.max(...parts.map((t) => measureCtx.measureText(t).width - t.length * 3.5));
   return Math.min(max, (avail / widest) * 98);
@@ -794,7 +794,7 @@ function paintBooleanCanvas(ctx, w, h, opts) {
   }
 
   const size = w * (lines.length > 1 ? 0.27 : 0.148);
-  ctx.font = '600 ' + size + 'px Pretendard, "Helvetica Neue", Arial, sans-serif';
+  ctx.font = '500 ' + size + 'px "Gallery Sans", "Helvetica Neue", Arial, sans-serif';
   ctx.letterSpacing = (-size * 0.04).toFixed(1) + 'px';
   ctx.textBaseline = 'middle';
   ctx.globalAlpha = lit;
@@ -2328,8 +2328,164 @@ function updateReadProgress() {
   detail.style.setProperty('--read', Math.min(1, ratio).toFixed(4));
 }
 
+// 다음 작품 장면이 진행된 정도. 0이면 막 화면에 닿음, 1이면 페이지 끝
+function nextProgress() {
+  const stageEl = $('.next-stage', article);
+  if (!stageEl) return 0;
+  const travel = stageEl.offsetHeight - detail.clientHeight;
+  if (travel <= 0) return 0;
+  return Math.max(0, Math.min(1, -stageEl.getBoundingClientRect().top / travel));
+}
+
+let toneId = '';
+let nextRaf = 0;
+let nextEase = 0;
+let nextStamp = 0;
+// 이만큼 내리면 나머지는 저절로 이어짐
+const NEXT_COMMIT = 0.6;
+
+function stopNextStage() {
+  cancelAnimationFrame(nextRaf);
+  nextRaf = 0;
+}
+
+// 장면 값 반영. 0이면 다음 제목만 희미하게, 1이면 다음 작품의 첫 화면과 같음
+function paintNextStage(value) {
+  const stageEl = $('.next-stage', article);
+  if (!stageEl) return;
+  stageEl.style.setProperty('--in', (value * value * (3 - 2 * value)).toFixed(4));
+  detail.classList.toggle('is-arriving', !isMotionOff() && value > 0.3);
+
+  // 화면 조명색도 다음 작품 색으로 미리 넘어감
+  const wanted = !isMotionOff() && value > 0.5 ? WORKS[mod(current + 1)].id : shownDetailId;
+  if (wanted !== toneId && curtain.hidden) {
+    toneId = wanted;
+    setTone(wanted);
+  }
+}
+
+// 스크롤 값을 그대로 쓰지 않고 천천히 따라가 휠의 끊김을 없앰. 다 따라가면 다음 작품으로 이어짐
+function updateNextStage() {
+  if (isMotionOff()) {
+    stopNextStage();
+    nextEase = 0;
+    paintNextStage(1);
+    return;
+  }
+  if (nextRaf || (nextProgress() === 0 && nextEase === 0)) return;
+  nextStamp = performance.now();
+  const step = (now) => {
+    nextRaf = 0;
+    if (!detail.open || isMotionOff()) return;
+    const p = nextProgress();
+    const target = p >= NEXT_COMMIT ? 1 : p / NEXT_COMMIT;
+    const dt = Math.min(64, Math.max(0, now - nextStamp));
+    nextStamp = now;
+    nextEase += (target - nextEase) * (1 - Math.exp(-dt / 190));
+    if (Math.abs(target - nextEase) < 0.006) nextEase = target;
+    paintNextStage(nextEase);
+
+    const busy = zoom.open || !curtain.hidden || transitionTimer;
+    if (nextEase === 1 && !busy) {
+      enterNext();
+      return;
+    }
+    // 값이 목표에 닿으면 쉬고, 스크롤하면 다시 시작
+    if (nextEase !== target || busy) nextRaf = requestAnimationFrame(step);
+  };
+  nextRaf = requestAnimationFrame(step);
+}
+
+// 다음 작품 열기. 같은 화면이 이미 보이므로 막 없이 바꿈. 동작을 끈 상태에서도 바로 바꿈
+let swapGuardUntil = 0;
+function enterNext() {
+  holdScroll();
+  $('#cursor-tag').classList.remove('is-shown');
+  openItem(mod(current + 1), { write: true });
+  swapGuardUntil = performance.now() + 450;
+}
+
+// 바뀐 직후의 두 번째 누르기가 새 화면의 링크나 닫기 단추에 닿지 않게 막음. 마우스로 누른 상단 막대는 허용
+detail.addEventListener('click', (e) => {
+  const byMouse = e.detail > 0;
+  if (performance.now() > swapGuardUntil || (byMouse && e.target.closest('.bar'))) return;
+  e.preventDefault();
+  e.stopPropagation();
+}, true);
+
+// 화면에 닿은 손가락 여부. 누른 요소가 교체되면 이벤트가 위로 전달되지 않아 요소에 직접 연결
+let touching = false;
+detail.addEventListener('touchstart', (e) => {
+  touching = true;
+  const done = (ev) => {
+    touching = ev.touches.length > 0;
+  };
+  e.target.addEventListener('touchend', done, { once: true });
+  e.target.addEventListener('touchcancel', done, { once: true });
+}, { passive: true });
+
+// 남은 휠 관성이나 끌던 손가락이 새 작품을 밀어 내리지 않도록 잠깐 고정.
+// 기본 최대 0.7초, 휠 세기가 줄어드는 관성은 최대 2.5초, 손가락은 뗄 때까지
+function holdScroll() {
+  const start = performance.now();
+  let last = start;
+  let first = 0;
+  let mag = 0;
+  const onWheel = (e) => {
+    last = performance.now();
+    mag = Math.abs(e.deltaY);
+    if (!first) first = mag;
+  };
+  detail.classList.add('is-held');
+  window.addEventListener('wheel', onWheel, { passive: true });
+  const timer = setInterval(() => {
+    const now = performance.now();
+    const limit = mag < first * 0.8 ? 2500 : 700;
+    if (detail.open && (touching || (now - start < limit && now - last < 140))) return;
+    clearInterval(timer);
+    window.removeEventListener('wheel', onWheel);
+    detail.classList.remove('is-held');
+  }, 40);
+}
+
+// 눌러서 내려가는 중에 위로 휠을 굴리면 그 자리에서 멈춤
+let gliding = false;
+detail.addEventListener('wheel', (e) => {
+  if (!gliding || e.deltaY >= 0) return;
+  gliding = false;
+  const stageEl = $('.next-stage', article);
+  detail.scrollTo({ top: Math.min(detail.scrollTop, stageEl ? stageEl.offsetTop : detail.scrollTop), behavior: 'instant' });
+}, { passive: true });
+
+// 동작을 끈 상태의 스크롤 전환. 끝에 닿은 뒤 더 내리면 움직임 없이 바로 바꿈
+const atDetailEnd = () => detail.scrollTop >= detail.scrollHeight - detail.clientHeight - 2;
+let endPull = 0;
+let pullY = 0;
+function pullNext(amount) {
+  if (!isMotionOff() || amount < 0 || !atDetailEnd() || zoom.open || !curtain.hidden || detail.classList.contains('is-held')) {
+    endPull = 0;
+    return;
+  }
+  endPull += amount;
+  if (endPull < 240) return;
+  endPull = 0;
+  enterNext();
+}
+detail.addEventListener('wheel', (e) => pullNext(e.deltaY), { passive: true });
+detail.addEventListener('touchstart', (e) => {
+  endPull = 0;
+  pullY = e.touches[0].clientY;
+}, { passive: true });
+detail.addEventListener('touchmove', (e) => {
+  const y = e.touches[0].clientY;
+  // 손가락은 이동 거리가 짧아 두 배로 계산
+  pullNext((pullY - y) * 2);
+  pullY = y;
+}, { passive: true });
+
 // 스크롤 위치를 장면 값으로 바꿈. 첫 화면 퇴장, 사진 확대, 문장 점등, 상단 막대 전환
 function updateScrollScenes() {
+  updateNextStage();
   const vh = detail.clientHeight || window.innerHeight;
   const off = isMotionOff();
   const hero = $('.detail-hero', article);
@@ -2341,9 +2497,11 @@ function updateScrollScenes() {
     detail.classList.toggle('is-past-hero', past);
     // 밝은 사진이 막대 밑을 지나가도 글자가 읽히도록 바탕 표시
     detail.classList.toggle('is-scrolled', detail.scrollTop > 40);
+    // 어둠이 번지는 구간(CSS --fade와 같은 길이)을 지나 충분히 밝아진 곳에서만 밝은 막대 사용
+    const fade = Math.max(150, Math.min(320, window.innerHeight * 0.3)) * 0.65;
     const onLight = $$('.act--light', article).some((el) => {
       const r = el.getBoundingClientRect();
-      return r.top < 30 && r.bottom > 30;
+      return r.top + fade < 30 && r.bottom - fade > 30;
     });
     detail.classList.toggle('is-on-light', onLight);
     const out = off ? 0 : Math.max(0, Math.min(1, detail.scrollTop / (vh * 0.7)));
@@ -2691,7 +2849,7 @@ function bindDetailReveals() {
     {
       root: detail,
       threshold: 0.01,
-      rootMargin: '0px 0px -6% 0px'
+      rootMargin: '0px 0px 4% 0px'
     }
   );
 
@@ -2709,7 +2867,7 @@ function buildHeroHtml(work, theme) {
     : '';
   const hi = theme.heroImg;
   const [w, h] = IMG_DIMS[hi.key] || [1240, 1246];
-  const img = `<img src="${src(hi.key)}" alt="${escapeHtml(hi.alt)}" width="${w}" height="${h}">`;
+  const img = `<img src="${src(hi.key)}" alt="${escapeHtml(hi.alt)}" width="${w}" height="${h}" decoding="sync">`;
 
   return (
     `<section class="detail-hero detail-hero--${theme.media}">` +
@@ -2740,14 +2898,30 @@ function openZoom(imgSrc, imgAlt, triggerBtn, cropTl = false) {
   $('#dismiss').focus({ preventScroll: true });
 }
 
-// 다음 작품 배너에 전시 그림을 그대로 옮겨 그림
-function paintNextArt() {
-  const art = $('.next-work-art', article);
-  const from = panels[mod(current + 1)].canvas;
-  if (!art || !from.width || !from.height) return;
-  art.width = from.width;
-  art.height = from.height;
-  art.getContext('2d').drawImage(from, 0, 0);
+// 설명을 다 읽은 자리에서 실제 서비스로 이어 주는 마무리 장면
+function buildInviteHtml(work) {
+  const cta = PROJECT_STORIES[work.id] && PROJECT_STORIES[work.id].cta;
+  if (!cta) return '';
+  return (
+    '<section class="act act--dark invite"><div class="act-inner reveal-block">' +
+      `<p class="invite-line">${escapeHtml(cta.invite)}</p>` +
+      `<a class="cta-link" href="${cta.href}" target="_blank" rel="noopener">${escapeHtml(cta.label)}</a>` +
+      '<p class="invite-note">새 탭에서 열립니다</p>' +
+    '</div></section>'
+  );
+}
+
+// 페이지 끝에 미리 놓는 다음 작품의 첫 화면. 스크롤을 다 내리면 실제 첫 화면과 같은 모습이 됨
+function buildNextStageHtml(work, theme) {
+  return (
+    `<section class="next-stage" aria-label="다음 작품" style="--glow:${theme.glow}">` +
+      '<div class="next-view">' +
+        `<p class="next-note" aria-hidden="true">${work.id === 'about' ? '계속 내리면 처음으로' : '계속 내리면 다음 작품'}</p>` +
+        `<div class="next-hero" inert aria-hidden="true">${buildHeroHtml(work, theme)}</div>` +
+        `<button type="button" class="next-hit" id="next-work-cta"><span class="sr-only">다음 작품 ${escapeHtml(work.title)} 열기</span></button>` +
+      '</div>' +
+    '</section>'
+  );
 }
 
 // ID 기준 상세 화면 전체 조립
@@ -2769,23 +2943,10 @@ function fillDetail(index) {
     ? buildAboutBodyHtml()
     : buildProjectBodyHtml(work);
 
-  // 하단 다음 작품. 다음 작품의 조명색을 미리 비춤
-  const nextBannerHtml =
-    '<section class="next-work-banner" aria-label="다음 작품 이동">' +
-      `<button type="button" class="next-work-btn" id="next-work-cta" style="--next-glow:${nextTheme.glow}">` +
-        `<span class="next-work-meta">${nextWork.id === 'about' ? '소개' : '다음 작품'}</span>` +
-        `<span class="next-work-title">${escapeHtml(nextWork.title)}</span>` +
-        `<span class="next-work-role">${escapeHtml(nextWork.role)}</span>` +
-        '<canvas class="next-work-art" aria-hidden="true"></canvas>' +
-      '</button>' +
-    '</section>';
-
   article.innerHTML =
     buildHeroHtml(work, theme) +
-    `<div class="detail-body">${bodyHtml}</div>` +
-    nextBannerHtml;
-
-  paintNextArt();
+    `<div class="detail-body">${bodyHtml}${buildInviteHtml(work)}</div>` +
+    buildNextStageHtml(nextWork, nextTheme);
 
   // 모든 확대 가능 이미지 버튼 연결
   $$('[data-zoom-key]', article).forEach((btn) => {
@@ -2796,16 +2957,14 @@ function fillDetail(index) {
     };
   });
 
-  // 다음 작품 대형 배너 클릭 시 어둠 전환 연결
-  const nextCta = $('#next-work-cta', article);
-  if (nextCta) {
-    nextCta.onclick = (ev) => {
-      const origin = ev && ev.clientX
-        ? { x: ev.clientX / Math.max(1, window.innerWidth), y: ev.clientY / Math.max(1, window.innerHeight) }
-        : { x: 0.5, y: 0.85 };
-      openItem(nextIndex, { write: true, withCurtain: true, clickOrigin: origin });
-    };
-  }
+  // 누르면 끝까지 부드럽게 내려가 스크롤과 같은 방식으로 이어짐
+  $('#next-work-cta', article).onclick = () => {
+    if (isMotionOff()) enterNext();
+    else {
+      gliding = true;
+      detail.scrollTo({ top: detail.scrollHeight, behavior: 'smooth' });
+    }
+  };
 
   if (WORK_DEMOS[work.id]) {
     WORK_DEMOS[work.id]();
@@ -2825,6 +2984,10 @@ function fillDetail(index) {
   document.title = work.title + ' | 정재훈';
 
   fitHeroTitle();
+  toneId = work.id;
+  stopNextStage();
+  nextEase = 0;
+  gliding = false;
   bindHeroFx();
   updateReadProgress();
   updateScrollScenes();
@@ -2835,15 +2998,15 @@ function fillDetail(index) {
   bindDetailReveals();
 }
 
-// 상세 제목이 한 줄에 들어가는 크기 계산. 소개 이름만 더 크게
+// 상세 제목이 한 줄에 들어가는 크기 계산. 끝에 놓인 다음 작품 제목도 같은 기준. 소개 이름만 더 크게
 function fitHeroTitle() {
-  const title = $('.hero-title', article);
-  if (!title) return;
   const vw = window.innerWidth;
   const vh = window.innerHeight;
-  const about = currentWork().id === 'about';
-  const max = vw <= 760 ? (about ? 84 : 60) : Math.min(vw * (about ? 0.15 : 0.085), Math.max(56, vh * (about ? 0.26 : 0.145)));
-  title.style.fontSize = fitTitleSize(currentWork().title, title.parentElement.clientWidth, max).toFixed(1) + 'px';
+  $$('.hero-title', article).forEach((title) => {
+    const about = title.textContent === WORKS[0].title;
+    const max = vw <= 760 ? (about ? 84 : 60) : Math.min(vw * (about ? 0.15 : 0.085), Math.max(56, vh * (about ? 0.26 : 0.145)));
+    title.style.fontSize = fitTitleSize(title.textContent, title.parentElement.clientWidth, max).toFixed(1) + 'px';
+  });
 }
 
 // 중단 및 뒤로 가기 대응 전환 커튼 정리
@@ -2999,6 +3162,8 @@ function openItem(index, opts = {}) {
 
     const approachDelay = work.id === 'about' ? 230 : 180;
     transitionTimer = setTimeout(() => {
+      // 예약이 실행되면 바로 비움. 남겨 두면 전환 중으로 보아 다음 작품으로 넘어가지 않음
+      transitionTimer = 0;
       if (seq !== transitionSeq) return;
       runCurtain(theme.glow, clickOrigin, mountDetail, seq);
     }, approachDelay);
@@ -3010,6 +3175,7 @@ function openItem(index, opts = {}) {
 }
 
 function closePanel() {
+  stopNextStage();
   cancelTransition();
   stopHeroGridLoop();
   stopAboutPlaygroundLoop();
@@ -3024,7 +3190,7 @@ function closePanel() {
   const wasShown = detail.open || article.childElementCount > 0;
   if (detail.open) detail.close();
   if (wasShown) {
-    detail.classList.remove('is-past-hero', 'is-scrolled', 'is-on-light');
+    detail.classList.remove('is-past-hero', 'is-scrolled', 'is-on-light', 'is-arriving');
     article.replaceChildren();
   }
 
@@ -3164,6 +3330,17 @@ window.addEventListener('keydown', (e) => {
     return;
   }
 
+  // End는 본문 끝까지만 이동. 거기서 한 번 더 누르면 다음 작품으로 이어짐
+  if (e.key === 'End' && detail.open) {
+    const stageEl = $('.next-stage', article);
+    const bodyEnd = stageEl ? stageEl.offsetTop - detail.clientHeight : 0;
+    if (detail.scrollTop < bodyEnd - 4) {
+      e.preventDefault();
+      detail.scrollTo({ top: bodyEnd, behavior: isMotionOff() ? 'auto' : 'smooth' });
+      return;
+    }
+  }
+
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
     e.preventDefault();
     const step = e.key === 'ArrowLeft' ? -1 : 1;
@@ -3225,7 +3402,7 @@ reduceMotionWatch.addEventListener('change', () => {
   syncMotionUI();
 });
 
-// Pretendard 글꼴 로드 완료 후 캔버스 재렌더링
+// 글꼴 로드 완료 후 캔버스 재렌더링
 if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(() => {
     panels.forEach((_, idx) => paintPanel(idx));
@@ -3246,7 +3423,7 @@ function cursorText(target) {
   const frame = target.closest('.frame');
   if (frame) return frame.parentElement.dataset.active === 'true' ? '열기' : '이 작품으로';
   if (target.closest('[data-zoom-key]')) return '크게 보기';
-  if (target.closest('.next-work-btn')) return '다음으로';
+  if (target.closest('.next-hit')) return '다음으로';
   if (target.closest('#pg-canvas')) return '눌러 보기';
   if (target.closest('#stage')) return '끌어서 넘기기';
   return '';
