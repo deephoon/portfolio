@@ -713,7 +713,7 @@ footer button,
 }
 
 #rows {
-  --row: max(46px, calc((100dvh - var(--head) - 66px) / 11));
+  --row: max(46px, calc((100dvh - var(--head) - 66px) / 12));
 }
 
 .listrow {
@@ -1063,14 +1063,12 @@ dialog {
 
 /* 배경이 투명한 손과 휴대폰 사진 */
 .detail-hero--cutout {
-  gap: 0;
   padding-bottom: 0;
 }
 
 .detail-hero--cutout .hero-media {
-  width: min(118%, 940px, calc((100dvh - var(--head)) * 1.06));
-  /* 사진 안에서 휴대폰이 오른쪽에 있어 그만큼 왼쪽으로 이동 */
-  transform: translate(-19%, calc(var(--out, 0) * -26px)) scale(calc(0.94 + var(--out, 0) * 0.08));
+  width: min(100%, 940px, calc((100dvh - var(--head)) * 1.06));
+  transform: translateY(calc(var(--out, 0) * -26px)) scale(calc(0.94 + var(--out, 0) * 0.08));
 }
 
 .detail-hero--cutout .hero-shot-btn {
@@ -1081,19 +1079,6 @@ dialog {
 .detail-hero--cutout img {
   -webkit-mask-image: linear-gradient(0deg, transparent, #000 26%);
   mask-image: linear-gradient(0deg, transparent, #000 26%);
-}
-
-/* 스포츠 화면에서 쓸 왼쪽 위 영역만 사용 */
-.crop-tl-wrap {
-  width: 100%;
-  aspect-ratio: 1800 / 1136;
-  overflow: hidden;
-  background: #0b0c10;
-}
-
-.crop-tl-wrap img {
-  width: 200%;
-  max-width: none;
 }
 
 /* 소개. 흑백 인물 사진이 어둠에서 떠오름 */
@@ -1476,6 +1461,10 @@ article figcaption {
   letter-spacing: -0.02em;
 }
 
+.keep {
+  white-space: nowrap;
+}
+
 .act .way-item p {
   font-size: 1.125rem;
   line-height: 1.85;
@@ -1699,23 +1688,6 @@ html.motion-paused .next-hero .cta-link {
   object-fit: contain;
 }
 
-#zoom.zoom-crop-tl .zoom-stage {
-  width: min(94vw, 1280px);
-  max-height: 84vh;
-  aspect-ratio: 1800 / 1136;
-  margin: auto;
-  overflow: hidden;
-  background: #0b0c10;
-}
-
-#zoom.zoom-crop-tl img {
-  width: 200%;
-  max-width: none;
-  max-height: none;
-  height: auto;
-  margin: 0;
-}
-
 #zoom button {
   display: block;
   margin: 0.5vh 1vw 1.5vh auto;
@@ -1895,6 +1867,145 @@ html.motion-paused .next-hero .cta-link {
   background: #9df3a4;
 }
 
+.fact-row a {
+  display: inline-block;
+  padding: 10px 0;
+  margin: -10px 0;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+/* 판단과 확인. 제목 아래에 까닭을 붙여 줄로 나눔 */
+.points {
+  margin: 0;
+}
+
+.points > div {
+  padding: 22px 0 24px;
+  border-top: 1px solid var(--line);
+}
+
+.points > div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.points dt {
+  font-size: clamp(1.1875rem, 1.6vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.points dd {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+/* 개발 철학. 큰 한 줄과 그 태도가 드러난 동작 네 가지 */
+.act .philosophy-line {
+  margin: 0 0 24px;
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.act .philosophy > p:not(.philosophy-line) {
+  max-width: 38em;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+  line-height: 1.85;
+}
+
+.philosophy-cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 0 5vw;
+  margin: clamp(28px, 5vh, 52px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.philosophy-cases li {
+  padding: 14px 0 24px;
+  border-top: 1px solid var(--line);
+}
+
+.act .philosophy-cases p {
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+/* 역할과 그 일을 보여 주는 작품 */
+.roles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.role-row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 12px 5vw;
+  padding: clamp(24px, 4vh, 38px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.role-row h3 {
+  margin: 0;
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.role-row h3 span {
+  margin-left: 14px;
+  color: var(--ink-dim);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.act .role-row p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+  line-height: 1.85;
+  text-wrap: balance;
+}
+
+.role-works {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: 6px;
+}
+
+.role-work {
+  min-height: 44px;
+  padding: 0 2px;
+  background:
+    linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 1px no-repeat,
+    linear-gradient(var(--line), var(--line)) 0 calc(100% - 8px) / 100% 1px no-repeat;
+  color: var(--ink);
+  font-size: 1rem;
+  transition: background-size 700ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .role-work:hover {
+    background-size: 100% 1px, 100% 1px;
+  }
+}
+
 /* 소개 안에서 첫 화면 무늬 바꿔 보기 */
 .playground {
   padding: clamp(36px, 7vh, 80px) 0 0;
@@ -2020,11 +2131,11 @@ html.motion-paused .next-hero .cta-link {
   }
 
   #ticks {
-    padding: 0 6px;
+    padding: 0;
   }
 
   #ticks button {
-    width: 11px;
+    width: 10px;
   }
 
   #ticks button::after {
@@ -2033,11 +2144,11 @@ html.motion-paused .next-hero .cta-link {
   }
 
   #ticks [aria-current='true'] {
-    width: 24px;
+    width: 22px;
   }
 
   #ticks [aria-current='true']::after {
-    width: 18px;
+    width: 16px;
   }
 
   #lab-toggle {
@@ -2104,6 +2215,7 @@ html.motion-paused .next-hero .cta-link {
   }
 
   .story-row,
+  .role-row,
   .way-grid,
   .awards-grid,
   .plc-signals,
@@ -2129,14 +2241,17 @@ html.motion-paused .next-hero .cta-link {
 }
 
 /* 폭 365px 이하. 위치 점을 숨겨 단추 크기 유지 */
+/* 점 12개가 이동 단추 사이에 들어가지 않는 폭 */
+@media (max-width: 380px) {
+  #ticks {
+    display: none;
+  }
+}
+
 @media (max-width: 365px) {
   nav {
     gap: 12px;
     font-size: 0.875rem;
-  }
-
-  #ticks {
-    display: none;
   }
 }
 
@@ -2243,11 +2358,6 @@ html.motion-paused .reveal-block {
 
 html.motion-paused .next-stage {
   height: 100dvh;
-}
-
-/* 휴대폰 사진은 치우친 만큼 옮긴 위치 유지 */
-html.motion-paused .detail-hero--cutout .hero-media {
-  transform: translateX(-19%) !important;
 }
 
 html.motion-paused *,
