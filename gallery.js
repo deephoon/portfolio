@@ -5,27 +5,32 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
 // 명시적 width·height 지정용 이미지 실제 해상도 매핑
 const IMG_DIMS = {
-  analyze: [1240, 834],
-  'bb-explore': [1800, 1125],
-  'bb-patterns': [1800, 1125],
-  'bb-pitch': [1800, 1136],
+  'baseball-home': [1800, 1125],
+  'baseball-patterns': [1800, 1125],
+  'baseball-swing': [1800, 1125],
+  'baseball-trial': [1800, 1125],
+  'baseball-video': [1800, 1125],
+  'ev-drive': [1800, 1125],
+  'ev-why': [1800, 1125],
+  'gochida-more': [1508, 1085],
+  'gochida-steps': [1508, 1085],
+  'plc-lesson': [1800, 1125],
+  'plc-line': [1420, 1080],
+  'plc-parts': [1800, 1125],
+  'tomato-focus': [1800, 1125],
+  'tomato-home': [1800, 1125],
+  'tomato-log': [1800, 1125],
+  'wye-ask': [1800, 1125],
+  'wye-map': [1800, 1125],
+  'wye-problem': [1800, 1125],
   'ev-calibration': [1800, 810],
   'ev-thesis': [1240, 1748],
-  ev1: [1240, 566],
-  ev2: [1240, 630],
-  gochida1: [1240, 1246],
-  gochida2: [1240, 1153],
-  'hero-flow': [1240, 775],
   'jaeme-logo': [1240, 1245],
   'jaeme-mib': [1240, 2222],
   jodal1: [1240, 700],
   jodal2: [1240, 1746],
   'model-blender': [1240, 733],
-  'model-uniform': [1240, 1116],
   'player-preview': [1240, 943],
-  'plc-bench': [1800, 1125],
-  'plc-hold': [1800, 1125],
-  'plc-stage': [1424, 988],
   profile: [1240, 1328],
   shutopia1: [1240, 709],
   shutopia2: [1240, 709],
@@ -33,51 +38,57 @@ const IMG_DIMS = {
   sunbaechat1: [1240, 1197],
   sunbaechat2: [1240, 560],
   sunbaechat3: [1240, 1799],
-  Tomato: [1240, 767],
-  Tomato1: [1240, 682],
-  trial: [1240, 834],
-  trial2: [1240, 834],
   ttatta1: [1240, 1866],
   ttatta2: [1240, 837],
   ttatta3: [1240, 874]
 };
 
-// 소개 1편과 프로젝트 10편 순서 정의 및 ID 기반 연결 목록
+// 소개 1편과 프로젝트 11편 순서 정의 및 ID 기반 연결 목록
 const WORKS = [
   {
     id: 'about',
     title: '정재훈',
     role: 'Product Builder',
-    subtitle: '데이터를 제품으로 설계하는 Product Builder',
-    desc: '데이터를 읽고, 사람이 쓰는 제품을 만듭니다.'
+    subtitle: '문제를 정의하고 아름답게 만드는 Product Builder',
+    desc: '쓰는 사람을 떠올리며 기획하고, 디자인하고, 만듭니다.'
   },
   {
     id: 'baseball',
     title: 'Baseball Chain',
     role: '스포츠 데이터',
-    desc: '투구와 스윙 동작 데이터를 3D로 시각화해 프레임 단위로 분석하는 웹 도구입니다.',
-    file: 'hero-flow'
+    desc: '투구와 스윙 동작을 3D로 재생하고 힘이 이어지는 순서를 비교하는 웹 분석 도구입니다.',
+    file: 'baseball-home',
+    narrow: 'baseball-sq'
   },
   {
     id: 'plc',
     title: 'PLC Guide',
     role: '설비 제어 학습',
     desc: '3D 설비와 래더 회로를 함께 조작하며 동작 원리를 익히는 웹 실습 도구입니다.',
-    file: 'plc-stage'
+    file: 'plc-line'
   },
   {
     id: 'gochida',
     title: '고치다',
     role: 'AI 제품 기획과 개발',
-    desc: '고장 부위 사진을 올리면 AI가 수리 요청서 초안을 정리해 주는 모바일 시제품입니다.',
-    file: 'gochida2'
+    desc: '고장 난 곳을 고르면 수리 기사에게 보낼 글과 먼저 할 일을 정리해 주는 앱입니다.',
+    file: 'gochida-steps'
+  },
+  {
+    id: 'wye',
+    title: 'wye-map',
+    role: '문제 정의 도구',
+    desc: '회의록과 기획서에서 문제를 찾아 근거 문장과 함께 보여 주는 도구입니다.',
+    file: 'wye-problem',
+    narrow: 'wye-sq'
   },
   {
     id: 'ev',
     title: 'EV Fault Co-Pilot',
     role: '전기차 이상 진단',
-    desc: '전기차 구동계 센서값으로 이상을 진단하고, 판단 근거와 대응 지침을 알려 주는 시스템입니다.',
-    file: 'ev2'
+    desc: '모터 이상을 알아채면 운전자가 지금 할 행동 하나를 먼저 알려 주는 시스템입니다.',
+    file: 'ev-drive',
+    narrow: 'ev-sq'
   },
   {
     id: 'sunbae',
@@ -111,8 +122,8 @@ const WORKS = [
     id: 'tomato',
     title: 'Tomato Focus Ritual',
     role: '3D 집중 타이머',
-    desc: '이전 집중 기록을 바탕으로 다음 목표 시간을 제안하는 3D 웹 타이머입니다.',
-    file: 'Tomato1'
+    desc: '할 일을 한 줄로 적으면 바로 집중을 시작하는 웹 타이머입니다.',
+    file: 'tomato-focus'
   },
   {
     id: 'jaeme',
@@ -133,24 +144,28 @@ const WORK_THEMES = {
   baseball: {
     glow: '#a99bb8',
     media: 'wide',
-    heroImg: { key: 'bb-pitch', alt: '대표 투구 3D 동작 재생 화면', cropTl: true }
+    heroImg: { key: 'baseball-home', alt: '한 투수의 동작을 3D로 세워 둔 첫 화면' }
   },
   plc: {
     glow: '#8ea8bb',
     media: 'wide',
-    heroImg: { key: 'plc-stage', alt: 'PLC Guide 자기유지 실습 3D 컨베이어 화면' }
+    heroImg: { key: 'plc-line', alt: '벨트가 도는 3D 컨베이어와 켜진 녹색등' }
   },
   gochida: {
     glow: '#9099b6',
     media: 'cutout',
     fit: 'contain',
-    heroImg: { key: 'gochida2', alt: '사진으로 수리 요청을 시작하는 고치다 홈 화면' }
+    heroImg: { key: 'gochida-steps', alt: '고장 고르기, 상태 질문, 완성된 요청서 화면' }
+  },
+  wye: {
+    glow: '#98a3c4',
+    media: 'wide',
+    heroImg: { key: 'wye-problem', alt: '문제 하나를 현상부터 목표까지 잇고 근거 문장을 밝힌 화면' }
   },
   ev: {
     glow: '#b98d85',
     media: 'wide',
-    fit: 'contain',
-    heroImg: { key: 'ev2', alt: '이상 진단 시뮬레이터 위험 경고 화면' }
+    heroImg: { key: 'ev-drive', alt: '급하게 속도를 올리지 말라고 알리는 운전자 화면' }
   },
   sunbae: {
     glow: '#b9a684',
@@ -177,8 +192,7 @@ const WORK_THEMES = {
   tomato: {
     glow: '#b5877c',
     media: 'wide',
-    focusX: 0,
-    heroImg: { key: 'Tomato1', alt: '3D 도형과 타이머를 함께 보여 주는 집중 화면' }
+    heroImg: { key: 'tomato-focus', alt: '남은 시간과 오각형만 보이는 집중 화면' }
   },
   jaeme: {
     glow: '#b8b2a5',
@@ -196,28 +210,46 @@ const WORK_LAYOUT_KIND = {
 
 // 소개 지면 데이터 정의
 const ABOUT_DATA = {
-  lead: '모든 작품과 프로젝트는 사용자를 생각하며 직접 디자인하고 개발했습니다. 처음 다루는 분야라면 작동하는 화면부터 만들고, 사람들이 막히는 부분을 고쳐 나갑니다.',
+lead: '모든 작품과 프로젝트는 사용자를 생각하며 직접 디자인하고 개발했습니다. 잘 작동하는 것만큼 보기에도 아름다운 제품을 만들고 싶습니다.',
   links: [
     { label: '이메일', href: 'mailto:deephoony@gmail.com', external: false },
     { label: 'GitHub', href: 'https://github.com/deephoon', external: true },
     { label: '이력서', href: 'https://deephoon.github.io/portfolio/정재훈_통합_이력서_경험기술서.pdf', external: true }
   ],
+  // 역할 이름, 채용 공고에서 쓰는 이름, 하는 일, 그 일을 보여 주는 작품 ID
+  roles: [
+    ['현장 문제 해결', 'FDE', '흩어진 자료에서 문제를 찾아 정의하고, 바로 써 볼 수 있는 도구를 만듭니다.', ['wye', 'plc']],
+    ['서비스 기획', 'PM', '쓰는 사람의 상황에서 출발해 기능의 범위와 순서를 정합니다.', ['gochida', 'shutopia']],
+    ['기술 조율', 'TPM', '개발 전에 API 규칙과 화면 상태 기준을 맞춰, 여러 파트가 같은 제품을 만들도록 합니다.', ['ttatta']],
+    ['AI 제품 설계', 'AI PM', 'AI가 맡을 일과 사람이 판단할 일을 나누고, 결과를 믿을 수 있는 기준을 세웁니다.', ['ev', 'sunbae']],
+    ['아트 디렉션', 'Art Direction', '색과 글자, 움직임까지 하나의 분위기로 맞춥니다.', ['tomato', 'baseball', 'jaeme']]
+  ],
+  philosophy: {
+    title: '버튼 하나의 동작까지 탐구합니다',
+    body: '버튼을 누르면 무엇이 움직이고 어떤 상태로 바뀌는지, 도중에 멈추거나 되돌리면 어디로 돌아오는지까지 파고듭니다. 원리를 이해한 만큼 쓰는 사람이 덜 헤맵니다.',
+    cases: [
+      ['plc', '손을 떼도 모터가 계속 도는 까닭을 회로에서 눈으로 확인합니다.'],
+      ['ev', '「세웠습니다」를 누르면 경고가 물러나고 다음 할 일만 남습니다.'],
+      ['gochida', '뒤로 가면 첫 화면이 아니라 바로 앞 질문으로 돌아갑니다.'],
+      ['tomato', '탭을 닫았다 열어도 남은 시간이 그대로 이어집니다.']
+    ]
+  },
   ways: [
     {
-      title: '기능보다 원인을 먼저 봅니다',
-      body: '불편한 점이 있어도 바로 기능부터 만들지 않습니다. 고치다에서는 수리 요청을 미루는 이유부터 살폈고, 선배챗에서는 답변보다 질문 순서를 먼저 정했습니다.'
+      title: '누가 어떻게 쓸지 먼저 생각합니다',
+      body: '어떤 사람이 어떤 상황에서 쓸지부터 그려 봅니다. 고치다에서는 수리 용어가 낯선 사용자를, EV Fault Co-Pilot에서는 주행 중 대응할 운전자를 기준으로 삼았습니다.'
     },
     {
-      title: '모델보다 기준을 먼저 세웁니다',
-      body: '조달머신에서는 구매 빈도보다 공공조달 정책 기준을 점수에 먼저 넣었습니다. EV Fault Co-Pilot에서도 정확도뿐 아니라 운전자가 결과를 믿을 기준을 함께 세웠습니다.'
+      title: 'AI로 빠르게 분석하고 학습합니다',
+      body: '낯선 분야를 맡으면 AI로 자료와 개념을 정리해 전체 흐름을 금방 잡습니다. 모르는 용어가 나와도 근거를 바로 찾으며 작업에 쓸 수 있는 수준까지 익힙니다.'
     },
     {
-      title: '화면부터 만들고 확인합니다',
-      body: '기획서만 쓰지 않고 React Native, Three.js, Streamlit으로 화면부터 만듭니다. 따따와 PLC Guide에서도 로딩, 빈 화면, 오류, 완료 판정까지 직접 확인했습니다.'
+      title: '먼저 만들고 써 보며 고도화합니다',
+      body: '작동하는 화면부터 만들고 직접 써 보며 부족한 부분을 채웁니다. Tomato는 다른 기기에서 적은 할 일이 지워지는 문제를 써 보다가 찾아 고쳤습니다.'
     },
     {
-      title: 'AI 결과를 읽기 쉽게 정리합니다',
-      body: '복잡한 분석 결과를 그대로 띄우지 않고 바로 판단할 수 있게 정리합니다. Jae Me에서 장면과 문장을 압축해 전하던 방식을 AI 화면 문구에도 씁니다.'
+      title: '판단한 이유와 확인한 방법을 남깁니다',
+      body: '작품마다 무엇을 왜 그렇게 정했는지, 어떻게 확인했는지 적었습니다. 아직 확인하지 못한 것도 함께 적습니다.'
     }
   ],
   awards: [
@@ -236,7 +268,7 @@ const ABOUT_DATA = {
   ]
 };
 
-// ID 기준 프로젝트 10편 상세 본문과 사진 구성 정의
+// ID 기준 프로젝트 11편 상세 본문과 사진 구성 정의
 const PROJECT_STORIES = {
   baseball: {
     statement: '지금도 야구를 좋아해서 야구 데이터를 직접 시각화해 보고자 만들었습니다. 투구와 스윙 기록을 3D 동작으로 옮겨 프레임 단위로 볼 수 있습니다.',
@@ -248,27 +280,38 @@ const PROJECT_STORIES = {
     cta: { label: 'Baseball Chain 실행', href: 'https://baseball-chain.vercel.app/', invite: '투구와 스윙을 프레임 단위로 직접 넘겨 보세요.' },
     facts: [
       ['구분', '개인 프로젝트'],
-      ['맡은 일', '기획, 데이터 분석, 3D 웹 개발'],
+      ['맡은 일', '기획, 디자인, 데이터 분석, 3D 웹 개발'],
       ['기술', 'Next.js, Supabase, 3D 시각화'],
-      ['데이터', 'OpenBiomechanics Project']
+      ['데이터', 'OpenBiomechanics Project'],
+      ['코드', 'https://github.com/deephoon/baseball-chain']
     ],
     headings: ['야구 동작 데이터 3D 시각화', '야구 데이터를 시각화한 이유', '3D 탐색과 지표 출처 구분', '웹 서비스 공개와 후속 개발'],
-    what: '공개 야구 데이터셋 OpenBiomechanics Project를 웹에서 볼 수 있게 만들었습니다. 화면은 동작 탐색, 3D 동작 비교, 힘 전달 순서를 보는 연쇄 패턴 분석으로 나눴습니다.',
+    what: '공개 야구 데이터셋 OpenBiomechanics Project를 웹에서 볼 수 있게 만들었습니다. 기록을 찾아 3D로 재생하고, 골반에서 손까지 힘이 이어지는 순서를 비교합니다.',
     problem: '야구 선수로 활동할 당시 숫자 표보다 특정 시점의 자세를 직접 볼 때 이해가 빨랐습니다. 하지만 공개 동작 데이터는 파일 구조가 복잡해 선수와 코치가 바로 열어 보기 어려웠습니다.',
     how: '투구와 스윙을 프레임 단위로 멈추고 시점을 돌려 볼 수 있게 만들었습니다. 지표는 직접 측정한 값, 동작에서 계산한 값, 추정한 값으로 나눠 출처를 표시했습니다.',
-    outcome: '별도 프로그램 없이 브라우저에서 동작 데이터를 보는 웹 서비스를 공개했습니다. 지금은 스마트폰 영상 진단 기능을 이어서 개발하고 있습니다.',
+    decisions: [
+      ['기준을 넘은 지표만 씁니다', '투구 지표 64개와 타격 지표 59개를 미리 정한 기준으로 걸렀습니다. 투구 15개, 타격 6개만 남았고 강점과 약점은 이 지표로만 설명합니다.'],
+      ['맞지 않는 예측은 뺐습니다', '스윙 664,090개로 약점을 맞힐 수 있는지 시험했지만 기준에 못 미쳤습니다. 대신 직접 남긴 기록이 쌓이면 약점 지도를 그려 줍니다.']
+    ],
+    checks: [
+      ['원본과 대조', '3D로 옮긴 동작 값이 원본 데이터와 맞는지 스크립트로 확인합니다.'],
+      ['합치기 전 자동 검사', '코드를 바꿀 때마다 자료형 검사와 시험, 빌드를 모두 통과해야 합칩니다.']
+    ],
+    outcome: '별도 프로그램 없이 브라우저에서 동작 데이터를 보는 웹 서비스를 공개했습니다. 스마트폰 영상 분석은 시험 버전으로 이어서 개발하고 있습니다.',
     afterWhat: {
-      shots: [{ key: 'bb-patterns', caption: '투구와 스윙의 힘 전달 순서를 비교하는 연쇄 패턴 분석 화면' }]
+      shots: [
+        { key: 'baseball-trial', caption: '투구 장면을 멈추고 부위별 회전 속도를 살피는 3D 동작 비교 화면' }
+      ]
     },
     afterHow: {
       shots: [
-        { key: 'bb-explore', caption: '리그와 구속대별로 기록을 조회하는 동작 탐색 화면' },
-        { key: 'trial', caption: '투구 자세를 프레임 단위로 확인하는 동작 재생 화면' }
+        { key: 'baseball-patterns', caption: '힘이 순서대로 이어졌는지 단계별로 보는 힘 전달 패턴 화면' },
+        { key: 'baseball-swing', caption: '스윙 한 번을 같은 방식으로 살피는 화면' }
       ]
     },
     afterOutcome: {
       shots: [
-        { key: 'analyze', caption: '개발 중인 스마트폰 영상 진단 화면' },
+        { key: 'baseball-video', caption: '시험 버전으로 개발 중인 스마트폰 영상 분석 화면' },
         { key: 'model-blender', caption: 'Blender로 제작한 투수와 타자 3D 모델' },
         { key: 'player-preview', caption: '유니폼을 입힌 투구와 타격 3D 모델 미리보기' }
       ]
@@ -283,67 +326,138 @@ const PROJECT_STORIES = {
     cta: { label: 'PLC Guide 실행', href: 'https://plc-guide.vercel.app/', invite: '기동 버튼을 눌러 회로가 이어지는 과정을 직접 확인해 보세요.' },
     facts: [
       ['구분', '개인 프로젝트'],
-      ['맡은 일', '기획, 3D 설비 시각화, 21강 콘텐츠와 자동 테스트 구현'],
+      ['맡은 일', '기획, 3D 설비 시각화, 21강 콘텐츠와 자동 시험 구현'],
       ['기술', 'Three.js, JavaScript'],
-      ['구성', '브라우저 실습 21강 (3D와 2D 보기 지원)']
+      ['구성', '브라우저 실습 21강 (3D와 2D 보기 지원)'],
+      ['코드', 'https://github.com/deephoon/PLC-Guide-Web']
     ],
-    headings: ['단계별 PLC 웹 실습', '직접 실습 도구를 만든 이유', '3D 설비 연동과 2D 보기 지원', '설치 없는 웹 실습 배포'],
-    what: 'PLC(공장 설비를 자동 제어하는 장치)의 동작 원리를 단계별 실습으로 풀었습니다. 버튼과 램프 기초부터 타이머, 카운터, 순서 제어까지 차례로 다룹니다.',
-    problem: '실제 장비나 전용 프로그램 없이는 입력에 따라 설비가 어떻게 움직이는지 보기 어려웠습니다. 전기 신호를 사다리 모양으로 그린 래더 회로 도면만으로는 작동 과정을 파악하기 힘들었습니다. 그래서 회로를 직접 조작하며 익힐 수 있는 실습 도구를 만들었습니다.',
-    how: '컨베이어와 실습대 3D 설비를 만들어 회로 화면과 연결했습니다. 3D가 열리지 않는 기기에서도 쓸 수 있게 2D 보기를 넣었습니다. 21강 전체의 완료 판정은 자동 테스트로 검증했습니다.',
+    headings: ['단계별 PLC 웹 실습', '직접 실습 도구를 만든 이유', '예상하고, 눌러 보고, 비교하기', '설치 없는 웹 실습 배포'],
+    what: '공장 설비를 자동으로 제어하는 장치인 PLC의 동작 원리를 단계별 실습으로 풀었습니다. 버튼과 램프 기초부터 타이머, 카운터, 순서 제어까지 차례로 다룹니다.',
+    problem: '실제 장비나 전용 프로그램 없이는 입력에 따라 설비가 어떻게 움직이는지 보기 어려웠습니다. 전기 신호를 사다리 모양으로 그린 래더 회로 도면만으로는 작동 과정을 파악하기 힘들었습니다.',
+    how: '컨베이어와 실습대를 3D로 만들어 회로 화면과 연결했습니다. 버튼을 누르면 신호가 지나는 길이 켜지고 설비가 함께 움직입니다.',
+    decisions: [
+      ['답보다 예상이 먼저입니다', '개념을 본 다음 어떤 일이 일어날지 먼저 고르게 합니다. 직접 눌러 본 결과와 비교하면서 왜 그런지 이해합니다.'],
+      ['차이는 결과로 보여 줍니다', 'PLC가 신호를 읽는 주기가 0.1초면 상자가 하나도 떨어지지 않습니다. 1초로 늘리면 6개가 떨어집니다.']
+    ],
+    checks: [
+      ['21강 자동 검사', '모든 수업을 처음부터 끝까지 자동으로 풀어 완료 판정이 맞는지 확인합니다.'],
+      ['3D가 열리지 않을 때', '2D 보기로 바꿔 같은 수업을 이어 갈 수 있게 했습니다.']
+    ],
     outcome: '프로그램 설치 없이 브라우저에서 전 과정을 실습할 수 있는 웹사이트를 배포했습니다. 아래 간이 실습에서 자기유지 회로(기동 버튼에서 손을 떼도 모터가 계속 도는 회로)를 확인할 수 있습니다.',
     afterWhat: {
-      shots: [{ key: 'plc-hold', caption: '3D 컨베이어와 래더 회로를 함께 조작하는 자기유지 수업 화면' }]
+      shots: [
+        { key: 'plc-lesson', caption: '벨트가 도는 동안 신호가 지나는 길을 보여 주는 자기유지 수업 화면' }
+      ]
     },
-    hasDemo: true,
+    demo: 'plc',
     afterOutcome: {
-      shots: [{ key: 'plc-bench', caption: '전원 장치와 입출력 모듈을 살피는 첫 수업 PLC 실습대 화면' }]
+      shots: [
+        { key: 'plc-parts', caption: '전원 장치와 입출력 모듈을 살피는 첫 수업 화면' }
+      ]
     }
   },
 
   gochida: {
-    statement: '고장 부위 사진만으로 수리 요청서 초안을 만들어 줍니다. AI는 견적을 확정하지 못하게 막고, 최종 검토는 사용자에게 맡겼습니다.',
+    statement: '수리 용어를 몰라도 고르기만 하면 됩니다. 네 가지 질문에 답하면 기사에게 보낼 글과 먼저 할 일을 정리해 줍니다.',
     facts: [
       ['팀', '숭실대 오픈소스 실전창업 수업 팀'],
       ['맡은 일', '아이템 제안, 대표, 개발 리드'],
-      ['기술', 'React Native, Expo, TypeScript, Gemini 2.5 Flash'],
-      ['단계', '모바일 1차 시제품 (가상 데이터, 서버 미연동)']
+      ['기술', 'React Native, Expo, TypeScript, Gemini'],
+      ['단계', '1차 시제품을 만든 뒤 질문 방식으로 다시 설계'],
+      ['코드', 'https://github.com/DO-DAA/gochida']
     ],
-    headings: ['사진으로 접수하는 집 수리 앱', '수리 요청을 쓰다 멈추는 문제', 'AI 역할과 작업 범위 줄이기', '1차 시제품과 검증 목표'],
-    what: '방충망, 욕실 실리콘, 문틀, 벽지처럼 생활 속 작은 수리를 다룹니다. 고장 부위 사진을 최대 3장 올리면 Gemini 2.5 Flash가 요청서 초안을 정리합니다.',
-    problem: '수리 경험이 적은 사용자는 고장 사진이 있어도 전문가에게 무엇을 물을지 알기 어렵습니다. 용어가 낯설어 여러 업체에 같은 내용을 반복하다 요청을 중간에 멈추는 문제가 있었습니다.',
-    how: '직접 제안한 아이디어로 팀을 이끌며 시제품을 만들었습니다. 사진만으로 비용을 확정할 수 없어 AI는 초안만 쓰게 했습니다. 최종 수정은 사용자에게 맡기고 위험한 작업은 뺐습니다. 전문가 응답과 채팅은 가상 데이터로 채웠습니다.',
-    outcome: '사진 접수, 요청서 수정, 전문가 응답 비교까지 시연하는 1차 시제품을 완성했습니다. 서버는 연결하지 않았습니다. 앞으로 검증할 목표로 요청 작성 시간 50% 단축, 요청서 생성 완료율 70%를 정했습니다. 전문가 응답 전환율 40%, 파일럿 응답률 60%도 검증 목표입니다.',
+    headings: ['고르면 완성되는 수리 요청서', '수리 요청을 쓰다 멈추는 문제', '한 화면에 질문 하나', '시제품에서 쓸 수 있는 앱으로'],
+    what: '수전, 배수구, 방충망, 조명처럼 집에서 자주 고장 나는 곳을 다룹니다. 답을 고르면 바로 맡길지 먼저 확인할지 알려 주고, 기사에게 보낼 글을 만듭니다.',
+    problem: '수리 경험이 적으면 고장 난 곳을 보고도 기사에게 무엇을 물을지 알기 어렵습니다. 용어가 낯설어 여러 업체에 같은 내용을 반복하다 요청을 중간에 멈추는 문제가 있었습니다.',
+    how: '무엇이, 어떤 상태로, 어디에서, 언제부터인지 한 화면에 하나씩 묻습니다. 사진은 있으면 더하고 없으면 건너뜁니다. 받은 견적을 적어 두면 같은 기준으로 비교하고, 부품값이나 보증 기간처럼 빠진 것을 알려 줍니다.',
+    decisions: [
+      ['위험하면 질문을 멈춥니다', '가스나 탄 냄새를 고르면 요청서보다 대피와 119 신고를 먼저 안내합니다.'],
+      ['AI는 돕기만 합니다', '사진만으로 비용을 확정할 수는 없습니다. AI는 의심되는 곳을 글에 더하기만 하고, 보내기 전에 사용자가 고칩니다.'],
+      ['가상 전문가를 뺐습니다', '1차 시제품에 있던 가상 전문가와 채팅을 지웠습니다. 대신 실제로 받은 견적을 적고 비교하게 했습니다.']
+    ],
+    checks: [
+      ['처음부터 끝까지 눌러 보기', '고장을 고르고, 요청서를 만들고, 견적을 비교하고, 지우는 과정을 휴대폰과 컴퓨터 화면 크기에서 확인했습니다.'],
+      ['아직 확인하지 못한 것', '실제 휴대폰에 설치한 앱과 AI 사진 분석 결과는 확인하지 못했습니다.']
+    ],
+    outcome: '수업에서 사진 접수부터 전문가 응답 비교까지 시연하는 1차 시제품을 완성했습니다. 그 뒤 실제로 쓸 수 있는 흐름만 남겨 다시 설계했습니다.',
+    afterHow: {
+      shots: [
+        { key: 'gochida-more', caption: '사진 질문, 받은 견적 비교, 가스 냄새 안내 화면 (예시 견적)' }
+      ]
+    }
+  },
+
+  wye: {
+    statement: '문제를 제대로 풀려면 근거부터 찾아야 합니다. 흩어진 문서에서 문제와 지표, 요구사항을 뽑아 원문과 연결합니다.',
+    cta: { label: '예시 화면 열기', href: 'https://deephoon.github.io/wye-map/', invite: '지어낸 도서관 자료로 만든 예시입니다. 문제를 골라 근거 문장까지 따라가 보세요.' },
+    facts: [
+      ['기간', '2026.11 ~ 2026.12'],
+      ['구분', '개인 프로젝트, 오픈소스 (MIT)'],
+      ['맡은 일', '기획, 분석 구조 설계, 디자인, 개발'],
+      ['기술', 'Python, Claude Code와 Codex 스킬'],
+      ['코드', 'https://github.com/deephoon/wye-map']
+    ],
+    headings: ['근거가 보이는 문제 지도', '근거를 찾기 어려운 문서 더미', 'AI가 쓰고 규칙이 확인하는 구조', '오픈소스 공개'],
+    what: '회의록, 사업계획서, 요구사항 문서가 담긴 폴더를 지정하면 문제마다 현상부터 목표까지 한 줄로 잇습니다. 항목을 고르면 원문에서 근거가 된 문장만 밝아집니다.',
+    problem: '문서가 쌓일수록 요구사항이 어느 회의에서 나왔는지 찾기 어렵습니다. 문서마다 숫자나 범위가 다르게 적혀 있어도 그대로 지나치기 쉽습니다.',
+    how: '지도는 AI가 그리고, 검사는 정해진 규칙이 맡습니다. 다음에 물을 것은 답할 사람별로 묶어 그대로 보낼 수 있게 했습니다.',
+    decisions: [
+      ['빈 자리를 채우지 않습니다', '자료에 없는 내용은 짐작해서 쓰지 않고 속이 빈 별로 남깁니다. 그 자리가 다음에 물을 질문이 됩니다.'],
+      ['다른 값을 하나로 고르지 않습니다', '문서마다 숫자가 다르면 원문과 함께 나란히 놓습니다. 어느 값이 맞는지는 사람이 정합니다.']
+    ],
+    checks: [
+      ['인용 검사', '인용한 문장이 원문과 글자까지 같은지 확인합니다. 한 글자라도 다르면 검사에 실패합니다.'],
+      ['공개 예시도 같은 검사', '예시 화면은 지어낸 자료 4건을 실제 검사에 통과시켜 만들었습니다.']
+    ],
+    outcome: 'GitHub에 오픈소스로 공개했습니다. 서버 없이 개인 컴퓨터에서 실행되며, 문제 화면과 요약 문서, 사람별 질문지를 만듭니다.',
     afterWhat: {
       shots: [
-        { key: 'gochida1', caption: '같은 기준으로 정리된 전문가 응답 비교 화면' },
-        { key: 'gochida2', caption: '사진으로 수리 요청을 시작하는 고치다 홈 화면' }
+        { key: 'wye-ask', caption: '답할 사람별로 묶은 다음 질문 (지어낸 자료로 만든 예시)' }
+      ]
+    },
+    afterHow: {
+      shots: [
+        { key: 'wye-map', caption: '항목 하나와 이어진 것만 밝힌 전체 지도 (지어낸 자료로 만든 예시)' }
       ]
     }
   },
 
   ev: {
-    statement: '이상 여부만 알려 줘서는 운전자가 대응하기 어렵습니다. 치명적 위험은 규칙으로 바로 경고하고, 판단 근거와 대응 지침을 함께 보여 줍니다.',
+    statement: '이상이 있다는 말만으로는 운전자가 대응하기 어렵습니다. 지금 할 행동 하나를 먼저 보여 주고, 판단 근거는 그 아래에 두었습니다.',
     stats: [
-      ['0.9765', '', '테스트 분류 정확도']
+      ['0.9765', '', '시험 데이터 분류 정확도'],
+      ['99.0', '%', '고장 종류 정확도']
     ],
+    cta: { label: '운전자 화면 실행', href: 'https://deephoon.github.io/EV-fault-GPT/', invite: '고장 기록을 골라 안내가 어떻게 바뀌는지 직접 보세요.' },
     facts: [
-      ['기간', '2025'],
+      ['기간', '2025, 운전자 화면 2026.12'],
       ['구분', '졸업 프로젝트, 단독 수행'],
-      ['맡은 일', '센서 데이터 전처리, 분류 모델 학습, 진단 시뮬레이터 구현'],
-      ['기술', '1D-CNN, Temperature Scaling, Grad-CAM, Streamlit']
+      ['맡은 일', '센서 데이터 전처리, 분류 모델 학습, 운전자 화면 디자인과 구현'],
+      ['기술', '1D-CNN, Temperature Scaling, Grad-CAM, JavaScript'],
+      ['코드', 'https://github.com/deephoon/EV-fault-GPT']
     ],
-    headings: ['구동계 이상 진단 시스템', '주행 중 판단 근거가 필요한 이유', '규칙 경고와 근거 시각화', '단독으로 완성한 진단 시뮬레이터'],
-    what: '전류, 전압, 온도 센서값을 분석해 전기차 구동계 고장 징후를 진단하는 졸업 프로젝트입니다. 이상 판정뿐 아니라 문제 신호 구간과 운전자 대응 지침을 함께 알려 줍니다.',
+    headings: ['모터 이상을 알리는 운전자 화면', '주행 중 판단 근거가 필요한 이유', '행동이 먼저, 근거는 그다음', '설치 없이 열리는 웹 화면'],
+    what: '모터에 전기를 보내는 스위치 여섯 개의 이상을 전류, 전압, 온도로 찾아냅니다. 최근 10초를 보고 과열, 단선, 단락 가운데 무엇인지와 몇 번 스위치인지 구분합니다.',
     problem: '기존 이상 진단 모델은 분류 정확도를 높이는 데 집중했습니다. 실제 주행 중 경고가 떠도 운전자가 진단을 믿을지, 바로 정차할지 판단하기 어려웠습니다.',
-    how: '센서 데이터를 전처리해 1D-CNN 분류 모델을 학습했습니다. 진단 시뮬레이터는 Streamlit으로 만들었습니다. 예측 확률을 실제 정답률에 맞추는 신뢰도 보정을 더했습니다. 판단에 크게 작용한 신호 구간은 Grad-CAM으로 표시했습니다. 치명적 위험은 잘못된 안내를 막으려 규칙으로 바로 경고했습니다. LLM에는 진단 결과를 쉬운 말로 풀어 쓰는 역할만 맡겼습니다.',
-    outcome: 'Temperature Scaling으로 신뢰도를 보정해 검증 데이터의 확률 오차(ECE)를 0.163에서 0.055로 줄였습니다. 운전자가 판단 근거를 보고 바로 대응할 수 있는 진단 시뮬레이터를 혼자 완성했습니다.',
+    how: '경고가 뜨면 할 일 하나만 크게 보여 줍니다. 차를 세웠다고 누르면 그다음 할 일로 넘어갑니다. 어느 스위치가 정상일 때와 어떻게 다른지는 아래로 내려 확인합니다.',
+    decisions: [
+      ['할 일은 규칙이 정합니다', '모델은 고장 종류만 맞히고, 안내는 종류마다 미리 정해 둔 규칙이 고릅니다. 확률이 높다고 더 급하게 알리지 않습니다.'],
+      ['데이터를 밖으로 보내지 않습니다', '학습한 모델을 브라우저에서 바로 실행합니다. 직접 잰 데이터를 넣어도 기기 밖으로 나가지 않습니다.']
+    ],
+    checks: [
+      ['원본 신호와 대조', '고장 이름과 온도 방향을 원본 신호와 다시 맞춰 보고 안내를 고쳤습니다.'],
+      ['알림까지 걸린 시간', '고장이 시작되고 3.5~6.5초 뒤에 안내가 바뀝니다. 정상 기록 86초 동안 잘못 알린 적은 없습니다.'],
+      ['확인한 범위', '한 실험실에서 잰 기록으로만 시험했습니다. 실제 차에서는 결과가 다를 수 있습니다.']
+    ],
+    outcome: 'Temperature Scaling으로 신뢰도를 보정해 검증 데이터의 확률 오차(ECE)를 0.163에서 0.055로 줄였습니다. 혼자 만든 진단 시뮬레이터를 누구나 열어 볼 수 있는 웹 화면으로 다시 만들었습니다.',
     afterWhat: {
-      shots: [{ key: 'ev-calibration', caption: '신뢰도 보정 전후 비교(검증 데이터)' }]
+      shots: [
+        { key: 'ev-why', caption: '문제가 된 스위치와 정상 대비 차이를 보여 주는 판단 근거 화면' }
+      ]
     },
     afterHow: {
       shots: [
-        { key: 'ev1', caption: '운전자 행동 지침과 긴급 대응 화면' },
+        { key: 'ev-calibration', caption: '신뢰도 보정 전후 비교(검증 데이터)' },
         { key: 'ev-thesis', caption: 'EV Fault Co-Pilot 학사학위 논문 표지' }
       ]
     }
@@ -363,7 +477,14 @@ const PROJECT_STORIES = {
     headings: ['맞춤형 진로 상담 설계', '원론적 조언만 반복되는 문제', '질문 순서부터 짠 프롬프트', '서비스 완성과 GALA 수상'],
     what: '전공, 흥미, 성향, 고민을 차례로 묻습니다. 들은 내용에 맞춰 3개월 실행 계획을 제안합니다.',
     problem: '진로 정보는 많지만 대학생은 무엇부터 시작할지 정하기 어렵습니다. 기존 챗봇은 전공과 지금 상태를 묻지 않은 채 누구에게나 비슷한 원론적 조언을 내놓았습니다.',
-    how: 'AI가 바로 조언하지 않고 먼저 묻게 대화 순서를 바꿨습니다. 역할 설정, 질문 순서, 출력 형식, 금지 사항, 추가 질문 규칙으로 나눠 지침을 썼습니다. 첫 입력 부담을 줄이려고 대화 시작 문구도 함께 만들었습니다.',
+    how: '역할 설정, 질문 순서, 출력 형식, 금지 사항, 추가 질문 규칙으로 나눠 지침 20개를 썼습니다.',
+    decisions: [
+      ['조언보다 질문이 먼저입니다', '전공과 지금 상태를 모르면 누구에게나 같은 조언이 나옵니다. 그래서 먼저 묻고, 들은 내용으로 계획을 제안합니다.'],
+      ['첫마디를 준비해 둡니다', '무엇부터 말할지 막막하지 않도록 대화 시작 문구 4개를 두었습니다.']
+    ],
+    checks: [
+      ['세 가지 상황으로 점검', '활용 사례 세 가지를 정해 질문에서 계획까지 자연스럽게 이어지는지 검증하도록 설계했습니다.']
+    ],
     outcome: '상황을 듣고 3개월 계획을 짜 주는 서비스를 완성했습니다. 2024 패스트캠퍼스 GALA ChatGPT 활용 사례 부문 우수상을 받았습니다.',
     afterHow: {
       shots: [
@@ -388,7 +509,14 @@ const PROJECT_STORIES = {
     headings: ['위치 기록과 캐릭터 성장', '기록 앱의 이탈과 협업 기준', '인증 구현과 API 규칙 맞추기', '앱 출시와 데모데이 수상'],
     what: '사진과 위치 정보를 지도에 남기는 일상 기록 앱입니다. 챌린지를 달성해 얻은 포인트로 캐릭터를 꾸미며 기록을 이어 갈 수 있습니다.',
     problem: '사진과 메모만 있는 앱은 계속 쓸 이유가 부족해 그만두기 쉽습니다. 여러 파트가 함께 개발하면 서버와 앱이 API 응답과 화면 상태를 다르게 해석할 위험이 있었습니다.',
-    how: '기록이 쌓일수록 캐릭터가 자라는 챌린지를 제안했습니다. Android에서 카카오 SDK 로그인, 토큰 재발급(인증 갱신), 로그인 유지를 맡았습니다. 화면 상태는 ViewModel과 StateFlow로 관리했습니다. 개발 전에 백엔드 팀과 API 규칙, 토큰 만료, 로딩과 오류 처리 기준을 맞췄습니다.',
+    how: 'Android에서 카카오 SDK 로그인, 토큰 재발급(인증 갱신), 로그인 유지를 맡았습니다. 화면 상태는 ViewModel과 StateFlow로 관리했습니다.',
+    decisions: [
+      ['기록이 캐릭터를 키웁니다', '사진과 메모만으로는 계속 쓸 이유가 부족합니다. 기록이 쌓일수록 캐릭터가 자라는 챌린지를 제안했습니다.'],
+      ['화면보다 약속을 먼저 정합니다', '개발 전에 백엔드 팀과 API 규칙, 토큰 만료 처리, 네 가지 화면 상태(로딩, 빈 화면, 오류, 성공)의 기준을 맞췄습니다.']
+    ],
+    checks: [
+      ['출시와 공개 심사', 'Google Play에 올려 실제로 내려받을 수 있는 앱으로 내놓고, UMC 7기 전국 데모데이에서 심사를 받았습니다.']
+    ],
     outcome: 'Google Play에 앱을 출시했고 UMC 7기 전국 데모데이에서 최우수상을 받았습니다. 협업 과정에서 API 명세와 예외 처리 기준을 하나로 맞추고 출시까지 마쳤습니다.',
     afterWhat: {
       shots: [
@@ -413,7 +541,13 @@ const PROJECT_STORIES = {
     headings: ['공공조달 물품 추천 설계', '빈도순 추천이 편향을 키우는 문제', '정책 평점 설계와 모델 검증', '모델 비교 결과와 대회 수상'],
     what: '공공기관이 나라장터에서 물품을 고를 때 참고할 추천 시스템을 설계했습니다. 단순 구매 빈도가 아니라 공공조달 정책에 맞는 품목이 먼저 나오게 했습니다.',
     problem: '나라장터는 거래 데이터가 많았지만 추천 기능이 없어 구매가 상위 업체에 몰렸습니다. 일반 쇼핑몰처럼 빈도순으로 추천하면 기존 편향을 더 키울 수 있었습니다.',
-    how: '알고리즘보다 공공조달에 맞는 추천 기준부터 세웠습니다. 의무구매 품목에 10점, 우선구매 품목에 5점을 더하는 정책 평점으로 입력값을 다시 계산했습니다. 나라장터 데이터를 합쳐 기관과 품목을 짝지은 표를 만들었습니다. 구매 패턴으로 추천하는 협업 필터링(잠재요인, 아이템 기반)을 10개 세부 품목으로 교차 검증했습니다.',
+    how: '나라장터 데이터를 합쳐 기관과 품목을 짝지은 표를 만들었습니다. 구매 패턴으로 추천하는 협업 필터링을 잠재요인과 아이템 기반 두 방식으로 만들었습니다.',
+    decisions: [
+      ['추천 기준부터 정했습니다', '알고리즘을 고르기 전에 의무구매 품목에 10점, 우선구매 품목에 5점을 더하는 정책 평점을 만들었습니다.']
+    ],
+    checks: [
+      ['교차 검증', '10개 세부 품목에서 두 방식의 예측 오차를 비교해 최종 모델을 골랐습니다.']
+    ],
     outcome: '예측 오차(RMSE)는 아이템 기반이 0.78, 잠재요인 방식이 0.21이었습니다. 오차가 작은 잠재요인 방식을 최종 모델로 골랐습니다. 조달청과 한국지능시스템학회 주관 공공빅데이터 경진대회 최우수상을 받았습니다.',
     afterHow: {
       shots: [
@@ -435,7 +569,14 @@ const PROJECT_STORIES = {
     headings: ['학습법 경진대회 기획안', '답만 알려 주는 AI 학습 도구', '학생이 가르치는 학습 설계', '아이디어톤 최우수상 수상'],
     what: '숭실대 학습법 경진대회에서 제안한 서비스 기획안입니다. 학생이 정리한 개념 기록으로 부족한 부분을 점검합니다. 기획과 초기 설계까지만 했고 개발은 하지 않았습니다.',
     problem: '기존 AI 학습 도구는 대부분 학생에게 답을 일방적으로 알려 줍니다. 하지만 듣기만 할 때보다 직접 가르쳐 볼 때 이해가 부족한 부분이 분명히 드러납니다.',
-    how: '학생이 AI 캐릭터를 직접 가르치는 방식으로 바꿨습니다. 학습 기록이 쌓일수록 캐릭터가 자라고 다음 질문 난이도도 조정되게 했습니다. 아이디어를 과장하지 않으려고 첫 3개월에서 6개월 검증 범위와 그다음 확장 범위를 나눠 정리했습니다.',
+    how: '학습 기록이 쌓일수록 캐릭터가 자라고 다음 질문의 난이도도 달라지게 설계했습니다.',
+    decisions: [
+      ['가르치는 쪽을 학생으로 바꿨습니다', '설명을 들을 때보다 직접 설명할 때 막히는 곳이 드러납니다. 그래서 학생이 AI 캐릭터를 가르치게 했습니다.'],
+      ['만들 범위를 나눴습니다', '첫 3개월에서 6개월 동안 검증할 것과 그 뒤에 넓힐 것을 따로 적었습니다.']
+    ],
+    checks: [
+      ['확인한 범위', '경진대회 심사까지 받았습니다. 개발하지 않아 학습 효과는 확인하지 못했습니다.']
+    ],
     outcome: '제1회 숭실 재학생 학습법 경진대회 AI 아이디어톤에서 최우수상을 받았습니다. 서비스 구상과 초기 설계 단계에서 받은 상입니다.',
     afterWhat: {
       shots: [
@@ -446,27 +587,43 @@ const PROJECT_STORIES = {
   },
 
   tomato: {
-    statement: '생산성을 높이고 싶어 직접 만든 웹 타이머입니다. 지난 집중 기록을 바탕으로 다음 목표 시간을 제안합니다.',
+    statement: '생산성을 높이고 싶어 직접 만든 웹 타이머입니다. 집중하는 동안에는 시간과 도형만 남기고 모두 치웠습니다.',
     cta: { label: 'Tomato 실행', href: 'https://deephoon.github.io/Tomato/', invite: '오늘 한번 집중해볼까요?' },
     facts: [
-      ['기간', '2025'],
+      ['기간', '2025 ~ 2026'],
       ['구분', '개인 프로젝트'],
       ['맡은 일', '기획, 인터랙션 디자인, 프론트엔드 개발'],
-      ['기술', 'Three.js, Vite, Supabase']
+      ['기술', 'Three.js, Vite, Supabase'],
+      ['코드', 'https://github.com/deephoon/Tomato']
     ],
-    headings: ['3D 웹 집중 타이머', '생산성을 높이려고 만든 도구', '지난 기록 규칙과 3D 화면', '브라우저 웹 타이머 배포'],
-    what: '집중하는 동안 3D 도형이 천천히 움직이며 몰입을 돕습니다. 세션이 끝나면 집중한 시간을 저장해 다음 목표 시간을 계산합니다.',
+    headings: ['한 줄로 시작하는 집중 타이머', '생산성을 높이려고 만든 도구', '집중할 때는 덜어 낸 화면', '브라우저 웹 타이머 배포'],
+    what: '「보고서 초안 45분」처럼 한 줄을 적고 Enter를 누르면 45분 집중이 시작됩니다. 끝나면 방금 한 일을 한 줄로 남기고, 기록에서 날짜별로 돌아봅니다.',
     problem: '제 생산성을 높이려고 만들었습니다. 브라우저만 열면 바로 집중을 시작할 수 있도록 웹으로 구현했습니다.',
-    how: '3D 타이머 화면을 만들고 집중 기록을 데이터베이스에 저장했습니다. 다음 목표 시간은 AI 모델 대신 지난 기록으로 계산하는 규칙을 썼습니다. 3D 카메라 움직임과 프레임 최적화까지 혼자 다듬었습니다.',
-    outcome: '브라우저에서 바로 쓸 수 있는 웹 서비스를 배포했습니다. 기록 저장부터 다음 시간 제안까지 한 화면에서 이어지게 만들었습니다.',
+    how: '집중을 시작하면 남은 시간과 오각형만 보입니다. 3초 동안 움직이지 않으면 단추도 사라지고, 움직이면 다시 나타납니다. 다른 창에서 일할 때는 작은 타이머를 띄워 둘 수 있습니다.',
+    decisions: [
+      ['로그인 없이 시작합니다', '처음 온 사람도 적고 바로 집중합니다. 다른 기기에서 이어 보고 싶을 때만 로그인합니다.'],
+      ['연속 기록을 세지 않습니다', '하루 쉬면 0으로 돌아가는 숫자 대신 지금까지 집중한 날을 셉니다.']
+    ],
+    checks: [
+      ['시간이 어긋나지 않는지', '초를 하나씩 세지 않고 실제 시각으로 계산합니다. 화면을 가리거나 새로고침한 뒤에도 남은 시간이 맞는지 시험합니다.'],
+      ['기록이 지워지지 않는지', '다른 기기에서 적은 할 일이 남아 있는지 시험용 서버로 확인했습니다. 자동 시험 140개를 함께 돌립니다.']
+    ],
+    outcome: '브라우저에서 바로 쓸 수 있는 웹 서비스를 배포했습니다. 적고, 집중하고, 돌아보는 과정이 끊기지 않고 이어집니다.',
     afterWhat: {
-      shots: [{ key: 'Tomato', caption: '집중 통계와 최근 기록을 보여 주는 대기 화면' }]
+      shots: [
+        { key: 'tomato-home', caption: '할 일을 한 줄로 적는 첫 화면' }
+      ]
+    },
+    afterHow: {
+      shots: [
+        { key: 'tomato-log', caption: '집중한 시간을 날짜별로 돌아보는 기록 화면 (예시 기록)' }
+      ]
     }
   },
 
   jaeme: {
     statement: '대학 시절 뉴미디어광고 강의에서 AI를 활용해 광고를 만들었습니다. 누군가의 문제나 제가 가진 인사이트를 영상과 이미지로 설명하고, AI로 창작도 해 보고 싶어 시작했습니다.',
-    cta: { label: '인스타그램에서 보기', href: 'https://www.instagram.com/jaae_mee/', invite: '완성한 영상은 인스타그램에서 이어서 보실 수 있습니다.' },
+    cta: { label: '인스타그램에서 보기', href: 'https://www.instagram.com/jaae_mee/', invite: '완성한 영상은 인스타그램에서 이어서 볼 수 있습니다.' },
     facts: [
       ['구분', '개인 창작 활동'],
       ['맡은 일', '콘텐츠 기획, AI 이미지와 영상 제작, 릴스 편집'],
@@ -475,7 +632,11 @@ const PROJECT_STORIES = {
     headings: ['AI 영상 릴스 창작', '단순 생성물만으로는 부족한 이유', '한 문장에 맞춘 연출과 편집', '짧은 장면으로 압축한 구성'],
     what: '인스타그램에서 AI 영상 릴스를 만듭니다. 영화 같은 광고, 패션 필름, 역사적 상상, 가상 브랜드 광고를 실험합니다.',
     problem: 'AI 도구는 누구나 쓸 수 있어 결과물을 그대로 올리면 기억에 남기 어렵습니다. 초반 몇 초 안에 시선을 잡고 끝까지 보게 하려면 장면, 문장, 사운드를 함께 짜야 했습니다.',
-    how: '이미지를 여러 장 만들기 전에 각 편이 남길 분위기와 감정을 한 문장으로 정했습니다. 첫 장면 구도와 마지막 문장을 먼저 잡은 뒤 제목, 캡션, 음악, 편집 호흡을 함께 맞췄습니다.',
+    how: 'AI로 만든 이미지와 영상을 제목, 캡션, 음악, 편집 호흡과 함께 한 편으로 엮습니다.',
+    decisions: [
+      ['장면보다 한 문장이 먼저입니다', '이미지를 만들기 전에 그 편이 남길 분위기와 감정을 한 문장으로 정합니다.'],
+      ['시작과 끝을 먼저 잡습니다', '첫 장면의 구도와 마지막 문장을 정한 뒤 나머지를 맞춥니다.']
+    ],
     outcome: '인스타그램에 릴스를 꾸준히 올리며 복잡한 아이디어를 짧은 장면으로 압축하고 있습니다. 기술 자체보다 시청자가 이해할 순서를 먼저 정리합니다. 이 기준은 AI 제품 화면 안내 문구를 적을 때도 그대로 씁니다.',
     afterWhat: {
       shots: [
@@ -915,7 +1076,7 @@ function paintPanel(index) {
   roomDirty = true;
 }
 
-// 11개 작품 슬롯·눈금·목록 행 DOM 생성
+// 작품 슬롯·눈금·목록 행 DOM 생성
 const panels = WORKS.map((work, i) => {
   const slot = createEl('div', 'slot', rig);
   slot.dataset.id = work.id;
@@ -1014,11 +1175,11 @@ const panels = WORKS.map((work, i) => {
         if (previewIdx === i && !catalog.hidden) {
           drawPeekStatic(i);
         }
-        if (detail.open && i === mod(current + 1)) paintNextArt();
         drawRoom();
       }
     };
-    img.src = src(work.file);
+    // 휴대폰의 전시 틀은 거의 정사각형. 가로 화면을 자르면 글이 끊겨, 따로 찍은 사진을 씀
+    img.src = src((window.innerWidth <= 760 && work.narrow) || work.file);
   }
 
   return {
@@ -2062,6 +2223,17 @@ function renderStoryRow(heading, text) {
   );
 }
 
+// 「내린 판단」과 「확인한 방법」. 짧은 제목과 까닭을 짝지어 줄로 놓음
+function renderPoints(heading, rows) {
+  if (!rows) return '';
+  return (
+    '<section class="story-row reveal-block">' +
+      `<h2>${escapeHtml(heading)}</h2>` +
+      `<dl class="points">${rows.map(([t, d]) => `<div><dt>${escapeHtml(t)}</dt><dd>${escapeHtml(d)}</dd></div>`).join('')}</dl>` +
+    '</section>'
+  );
+}
+
 function renderPlcDemoHtml() {
   return (
     '<div class="demo reveal-block" data-demo="plc">' +
@@ -2090,6 +2262,8 @@ function renderPlcDemoHtml() {
   );
 }
 
+const DEMO_HTML = { plc: renderPlcDemoHtml };
+
 // 소개 페이지 본문 HTML 생성
 function buildAboutBodyHtml() {
   const linksHtml = ABOUT_DATA.links
@@ -2099,8 +2273,27 @@ function buildAboutBodyHtml() {
     })
     .join('');
 
+  // 작품 이름이 줄 끝에서 둘로 나뉘지 않게 묶음
+  const keepNames = (html) => html.replace(/EV Fault Co-Pilot|PLC Guide|Baseball Chain/g, '<span class="keep">$&</span>');
   const waysHtml = ABOUT_DATA.ways
-    .map((w) => `<div class="way-item"><h3>${escapeHtml(w.title)}</h3><p>${escapeHtml(w.body)}</p></div>`)
+    .map((w) => `<div class="way-item"><h3>${escapeHtml(w.title)}</h3><p>${keepNames(escapeHtml(w.body))}</p></div>`)
+    .join('');
+
+  const workButton = (id) => `<button type="button" class="role-work" data-work="${id}">${escapeHtml(WORKS[findWorkIndex(id)].title)}</button>`;
+  const casesHtml = ABOUT_DATA.philosophy.cases
+    .map(([id, line]) => `<li>${workButton(id)}<p>${escapeHtml(line)}</p></li>`)
+    .join('');
+
+  const rolesHtml = ABOUT_DATA.roles
+    .map(([name, en, body, ids]) => {
+      const works = ids.map(workButton).join('');
+      return (
+        '<li class="role-row">' +
+          `<h3>${escapeHtml(name)}<span>${escapeHtml(en)}</span></h3>` +
+          `<div><p>${escapeHtml(body)}</p><div class="role-works">${works}</div></div>` +
+        '</li>'
+      );
+    })
     .join('');
 
   const presetButtons = BOOLEAN_PRESETS.map(
@@ -2133,13 +2326,25 @@ function buildAboutBodyHtml() {
     '</section>' +
     '</div></section>' +
     '<section class="act act--light"><div class="act-inner">' +
-    '<section class="about-section awards-grid reveal-block">' +
-      `<div><h2>활동</h2><ul class="career career--small">${careerRows(ABOUT_DATA.activities)}</ul></div>` +
-      `<div><h2>수상</h2><table class="aw-table">${awardsRows}</table></div>` +
+    '<section class="about-section reveal-block">' +
+      '<h2>이런 역할로 일할 수 있습니다</h2>' +
+      `<ul class="roles">${rolesHtml}</ul>` +
+    '</section>' +
+    '<section class="about-section reveal-block">' +
+      '<h2>개발 철학</h2>' +
+      '<div class="philosophy">' +
+        `<p class="philosophy-line">${escapeHtml(ABOUT_DATA.philosophy.title)}</p>` +
+        `<p>${escapeHtml(ABOUT_DATA.philosophy.body)}</p>` +
+        `<ul class="philosophy-cases">${casesHtml}</ul>` +
+      '</div>' +
     '</section>' +
     '<section class="about-section reveal-block">' +
       '<h2>일하는 방식</h2>' +
       `<div class="way-grid">${waysHtml}</div>` +
+    '</section>' +
+    '<section class="about-section awards-grid reveal-block">' +
+      `<div><h2>활동</h2><ul class="career career--small">${careerRows(ABOUT_DATA.activities)}</ul></div>` +
+      `<div><h2>수상</h2><table class="aw-table">${awardsRows}</table></div>` +
     '</section>' +
     '<section class="playground reveal-block" aria-label="첫 화면 패턴 설정">' +
       '<div class="playground-head">' +
@@ -2182,13 +2387,13 @@ function buildAboutBodyHtml() {
   );
 }
 
-// 프로젝트 10편 공통 상세 본문. 어두운 장에 핵심 문장과 숫자, 밝은 장에 자세한 이야기 배치
+// 프로젝트 11편 공통 상세 본문. 어두운 장에 핵심 문장과 숫자, 밝은 장에 자세한 이야기 배치
 function buildProjectBodyHtml(work) {
   const story = PROJECT_STORIES[work.id];
   if (!story) return '';
 
   const factRows = story.facts
-    .map(([k, v]) => `<div class="fact-row"><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd></div>`)
+    .map(([k, v]) => `<div class="fact-row"><dt>${escapeHtml(k)}</dt><dd>${v.startsWith('https://') ? `<a href="${v}" target="_blank" rel="noopener">GitHub에서 보기</a>` : escapeHtml(v)}</dd></div>`)
     .join('');
 
   return (
@@ -2202,9 +2407,11 @@ function buildProjectBodyHtml(work) {
     renderGalleryBlock(story.afterWhat) +
     renderStoryRow(story.headings[1], story.problem) +
     renderStoryRow(story.headings[2], story.how) +
+    renderPoints('내린 판단', story.decisions) +
     renderGalleryBlock(story.afterHow) +
+    renderPoints('확인한 방법', story.checks) +
     renderStoryRow(story.headings[3], story.outcome) +
-    (story.hasDemo ? renderPlcDemoHtml() : '') +
+    (story.demo ? DEMO_HTML[story.demo]() : '') +
     renderGalleryBlock(story.afterOutcome) +
     '</div></section>'
   );
@@ -2651,6 +2858,14 @@ function stopAboutPlaygroundLoop() {
 // ID별 상세 인터랙션 바인딩
 const WORK_DEMOS = {
   about() {
+    // 역할 옆 작품 이름을 누르면 그 작품으로 이동
+    $$('.role-work', article).forEach((btn) => {
+      btn.onclick = (ev) => {
+        const origin = { x: ev.clientX || window.innerWidth / 2, y: ev.clientY || window.innerHeight / 2 };
+        openItem(findWorkIndex(btn.dataset.work), { write: true, withCurtain: true, clickOrigin: origin });
+      };
+    });
+
     const pgSwatches = $('#pg-swatches', article);
     if (!pgSwatches) return;
     buildSwatches(pgSwatches, applyBooleanPalette);
@@ -2714,6 +2929,7 @@ const WORK_DEMOS = {
     drawAboutPlaygroundFrame();
     startAboutPlaygroundLoop();
   },
+
 
   plc() {
     const startBtn = $('#plc-start', article);
@@ -2879,18 +3095,17 @@ function buildHeroHtml(work, theme) {
         ctaHtml +
       '</div>' +
       '<div class="hero-media">' +
-        `<button type="button" class="hero-shot-btn" data-zoom-key="${escapeHtml(hi.key)}"${hi.cropTl ? ' data-crop-tl="true"' : ''} aria-label="${escapeHtml(hi.alt)} 크게 보기">` +
-          (hi.cropTl ? `<div class="crop-tl-wrap">${img}</div>` : img) +
+        `<button type="button" class="hero-shot-btn" data-zoom-key="${escapeHtml(hi.key)}" aria-label="${escapeHtml(hi.alt)} 크게 보기">` +
+          img +
         '</button>' +
       '</div>' +
     '</section>'
   );
 }
 
-// 크롭 확대 대응 이미지 모달 열기
-function openZoom(imgSrc, imgAlt, triggerBtn, cropTl = false) {
+// 이미지 크게 보는 창 열기
+function openZoom(imgSrc, imgAlt, triggerBtn) {
   zoomTrigger = triggerBtn;
-  zoom.classList.toggle('zoom-crop-tl', Boolean(cropTl));
   const big = $('#zoom img');
   big.src = imgSrc;
   big.alt = imgAlt;
@@ -2953,7 +3168,7 @@ function fillDetail(index) {
     const img = $('img', btn);
     if (!img) return;
     btn.onclick = () => {
-      openZoom(img.src, img.alt, btn, btn.dataset.cropTl === 'true');
+      openZoom(img.src, img.alt, btn);
     };
   });
 
@@ -2978,7 +3193,7 @@ function fillDetail(index) {
   if (runCta) {
     run.href = runCta.href;
     run.setAttribute('aria-label', runCta.label);
-    run.textContent = runCta.href.includes('instagram') ? '보기' : '실행';
+    run.textContent = /instagram|github\.com/.test(runCta.href) ? '보기' : '실행';
   }
   $('#more').textContent = nextWork.id === 'about' ? '소개 보기' : '다음 작품';
   document.title = work.title + ' | 정재훈';
@@ -3242,7 +3457,6 @@ $('#more').onclick = (ev) => {
 function closeZoomOnly() {
   if (!zoom.open) return;
   zoom.close();
-  zoom.classList.remove('zoom-crop-tl');
   if (zoomTrigger && document.contains(zoomTrigger)) {
     zoomTrigger.focus({ preventScroll: true });
   }
